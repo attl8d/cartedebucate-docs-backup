@@ -1,0 +1,54 @@
+<p><strong>Status:</strong> Ready. Checked against origin/main at commit a009403. The date in the name is the day the plan was first committed.</p>
+<h2>Goal and behaviour</h2>
+<p>Allow a recipe to be saved and edited without a source address and without steps, in every flow: the SQLite schema, Core, repositories, backup, the API, the web forms and pages, and the two console apps.</p>
+<ul>
+<li><p>Name, ingredients and saved date stay required.</p></li>
+<li><p>An empty address is valid. An address that is filled in must still be <code>http</code> or <code>https</code>.</p></li>
+<li><p>The web form shows no asterisk and no "required" error for the address or the steps.</p></li>
+<li><p>Several recipes without an address can exist and can be imported from one backup. They are not duplicates of each other.</p></li>
+<li><p>The same non-empty address still cannot be saved twice by one user, whichever way the save starts (web, API, extension).</p></li>
+<li><p>Details and print show a recipe without address and steps cleanly: no empty link, no empty list.</p></li>
+<li><p>An import from an address that finds no steps can still be saved, and tells the user the steps could not be extracted and can be added by hand.</p></li>
+<li><p>Import from an address and <code>GET /api/recipes/exists</code> still require an address, because they make no sense without one.</p></li>
+</ul>
+<h2>Out of scope</h2>
+<ul>
+<li><p>Relaxing name, ingredients or saved date.</p></li>
+<li><p>Removing or bypassing the extension's duplicate check. In the extension the address comes from the page and stays required for that flow.</p></li>
+<li><p>Editing the local <code>.db</code> files by hand. They change only through the migrator, after the migration is tested and a backup exists.</p></li>
+</ul>
+<h2>Design</h2>
+<h3>Findings that shaped the design</h3>
+<ul>
+<li><p><code>Recipes.SourceUrl</code> is <code>TEXT NOT NULL</code> before this change, so the address needs a migration.</p></li>
+<li><p>Steps live in <code>RecipeSteps</code>, and nothing in the schema forces a recipe to have a row there, so steps need <strong>no</strong> migration. Only validation blocks them.</p></li>
+<li><p>Backup import treats two empty addresses as duplicates.</p></li>
+</ul>
+<h3>Decisions</h3>
+<ol>
+<li><p><strong>Empty string in code, <code>NULL</code> in the database.</strong> <code>Recipe.SourceUrl</code> and <code>RecipeSummary.SourceUrl</code> stay non-null strings for compatibility. A missing address is <code>string.Empty</code> in Core and UI, is written as SQL <code>NULL</code>, and the repository turns <code>NULL</code> back into <code>string.Empty</code>.</p></li>
+<li><p><strong><code>Recipe.Steps</code> stays a non-null list.</strong> No steps is an empty list.</p></li>
+<li><p><strong>Two kinds of check.</strong> <code>RecipeValidator</code> holds the rules that block saving (name, ingredients, saved date; address format only when filled in) and uses <code>RecipeQualityChecker</code> for name and ingredients. A new <code>RecipeImportQualityChecker</code> looks only at steps and returns a <strong>warning</strong>, never a save error.</p></li>
+<li><p><strong>Duplicate check only for a filled-in address.</strong> For any non-empty address it stays mandatory in <code>RecipeLibraryService.SaveRecipe</code>, which remains the final authority and covers concurrent requests and clients that skip the early check.</p></li>
+<li><p><strong>MVC and API models:</strong> <code>[Required]</code> is removed from address and steps and both become nullable, so ASP.NET Core's implicit required rule does not apply. <code>[Url]</code> stays, since it allows empty and rejects an invalid value. Mapping normalises to <code>string.Empty</code> and an empty list.</p></li>
+<li><p><strong>One consistent display for missing steps</strong> on details and print: either hide the section or show an explicit message, never an empty list.</p></li>
+</ol>
+<h3>Migration 6, "Make recipe source URL optional"</h3>
+<p>SQLite cannot drop <code>NOT NULL</code> directly. The migration renames the old column, adds a new nullable <code>SourceUrl</code>, copies the values and drops the temporary column, all in one transaction.</p>
+<ul>
+<li><p>It does not recreate the whole <code>Recipes</code> table, to avoid risking the relations to ingredients, steps and photos.</p></li>
+<li><p>Detection of an already migrated schema uses <code>PRAGMA table_info</code> including the <code>notnull</code> value, not only the presence of the column.</p></li>
+<li><p>Foreign keys are checked after the migration (<code>PRAGMA foreign_key_check</code>).</p></li>
+<li><p>New databases are created with <code>SourceUrl TEXT NULL</code>.</p></li>
+<li><p>The first run is never on the only copy of a database with real data. Backups are kept until the manual check is complete.</p></li>
+</ul>
+<h2>Steps as planned</h2>
+<p>17 steps, tests before code in most of them: Core validator tests, then relax the validator; MVC model tests, then the model and the form; API create contract; lock the extension's duplicate behaviour with JavaScript tests (no production change if they already pass); import and backup flows; schema and migration tests, then migration 6; SQL <code>NULL</code> support in the repository; library service and JSON repository; console Classic; console Rich; clean the web display; remove constants that became unused (keeping "address required" where the exists endpoint and import still use it); final automated and manual check, including running the migration on copies of the three local databases and comparing row counts before and after.</p>
+<h2>Where the code differs today</h2>
+<ul>
+<li><p>The code matches the plan: <code>SourceUrl TEXT NULL</code> in <code>DatabaseScripts</code>, migration 6 with the rename, add, copy, drop approach, <code>RecipeImportQualityChecker</code> in <code>Core/Services/Import</code>, <code>RecipeFormViewModel</code> requires only name and ingredients, and the print view hides an empty source link.</p></li>
+<li><p>The address format is not checked by <code>[Url]</code>. It is checked by <code>UrlValidator.IsValidHttpUrl</code> in <code>IValidatableObject.Validate</code> (<code>RecipeFormViewModel.cs:77-82</code>, <code>CreateRecipeRequest.cs:27</code>). Only http and https are accepted.</p></li>
+<li><p>Details shows "Nu există pași." and Print shows the English "No steps available." for missing steps. The behaviour is consistent, the language is not.</p></li>
+<li><p>The console apps are archived and there is no JSON repository, so the console steps and the JSON audit do not apply.</p></li>
+<li><p>Migration 6 follows migration 4 directly. Migration 5 (the username index from plan 16) was removed on 20 November 2026 during the plan 26 move to email accounts (commit 2507462).</p></li>
+</ul>

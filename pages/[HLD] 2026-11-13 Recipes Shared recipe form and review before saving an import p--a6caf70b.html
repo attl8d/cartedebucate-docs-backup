@@ -1,0 +1,57 @@
+<p><strong>Status:</strong> Ready. Checked against origin/main at commit a009403. The date in the name is the day the plan was first committed.</p>
+<h2>Goal and behaviour</h2>
+<p>In the web app, adding and editing a recipe use the same form, and importing a recipe from an address is "review, then save". The import never saves; only Save on the Create form stores the recipe, so the user can correct the extracted values first.</p>
+<ol>
+<li><p>The user enters a recipe address and chooses Import.</p></li>
+<li><p>The app extracts what it can.</p></li>
+<li><p>The app opens the Add Recipe form filled with the extracted data.</p></li>
+<li><p>The user reviews and changes it.</p></li>
+<li><p>The recipe is stored only when the user chooses Save.</p></li>
+</ol>
+<p><strong>Importing never saves on its own.</strong> Cancelling or leaving the review form leaves no recipe and no photo behind.</p>
+<h3>Review feedback</h3>
+<ul>
+<li><p>One general message says the data was imported, is not saved yet and should be reviewed. No success message per filled field.</p></li>
+<li><p>When something important is missing: one compact summary at the top and a message next to each affected field.</p></li>
+</ul>
+<table><tbody>
+<tr><th><p>Field</p></th><th><p>If extraction found nothing</p></th></tr>
+<tr><td><p>Name</p></td><td><p>Blocking. Shown as validation feedback; saving is prevented until filled.</p></td></tr>
+<tr><td><p>Ingredients</p></td><td><p>Blocking, same as name.</p></td></tr>
+<tr><td><p>Steps</p></td><td><p>Non-blocking warning. Must not invalidate <code>ModelState</code>.</p></td></tr>
+<tr><td><p>Source address</p></td><td><p>Normally no message, since it comes from the address the user entered.</p></td></tr>
+<tr><td><p>Photo, notes, status</p></td><td><p>No message. Their absence is normal.</p></td></tr>
+</tbody></table>
+<ul>
+<li><p>Once the user fills a field, it is no longer presented as missing when the form is shown again.</p></li>
+<li><p>If extraction fails, the user stays on the Import page with the entered address and the error. An empty Add form is not opened as if the import had worked.</p></li>
+</ul>
+<h3>Form rules</h3>
+<ul>
+<li><p>Required: name and ingredients, marked with an asterisk. Optional: source address, steps, notes, first photo.</p></li>
+<li><p>Optional fields get no "(optional)" text. The missing asterisk is the signal.</p></li>
+<li><p>The address on the separate Import page stays required, because extraction cannot start without it.</p></li>
+</ul>
+<h2>Out of scope</h2>
+<ul>
+<li><p>The console apps, the Chrome extension and the recipe creation API it uses.</p></li>
+<li><p>Backup import and export, database changes, redesigning extraction.</p></li>
+<li><p>A second, separate import review form.</p></li>
+</ul>
+<h2>Design</h2>
+<ol>
+<li><p><strong>One form.</strong> <code>Views/Recipes/_RecipeForm.cshtml</code> stays the single source for the fields shared by add and edit, with one <code>RecipeFormViewModel</code>. Page-specific controls stay outside the partial: the first-photo control on Create; photo management, delete and navigation state on Edit. The imported recipe is mapped to the same model and shown through the same Create view.</p></li>
+<li><p><strong>The import action only extracts.</strong> <code>POST Import</code> must not call <code>SaveRecipe</code>, <code>UpdateRecipeAsync</code>, <code>IRecipePhotoUrlImporter.ImportAsync</code> or any other persistence. On success it maps with <code>RecipeFormViewModel.FromRecipe</code> and renders the Create view.</p></li>
+<li><p><strong>The extracted image address is transient form state.</strong> A nullable <code>ImportedImageUrl</code> on <code>RecipeFormViewModel</code>: filled only from a successful extraction, carried by the Create form as a hidden field, validated as <code>http</code> or <code>https</code> when non-empty and never trusted just because it came from a hidden field, not used by Edit, never written to the <code>Recipes</code> table.</p></li>
+<li><p><strong>The photo waits for the save.</strong> Create saves the reviewed recipe first and only then calls the photo importer for the pending image. If the save fails, no image is downloaded. If the save works and the photo fails, the recipe stays and the existing photo warning is shown.</p></li>
+<li><p><strong>A local upload wins.</strong> If the user chooses a local first photo while an imported image address is present, only the upload is stored, so two first photos are never added silently.</p></li>
+<li><p><strong>Save follows the normal Create path:</strong> MVC validation, conversion to <code>Recipe</code>, the library service's validation, ownership, duplicate check and persistence, then the photo. Extraction does not reserve the address and does not bypass the duplicate check at save time.</p></li>
+</ol>
+<h2>Steps as planned</h2>
+<p>7 steps: lock the shared form contract in tests; add <code>ImportedImageUrl</code> to the view model; change the import into extraction and prefill; present the import as an unsaved review; defer the imported photo to Create; remove code and messages that assume the import already saved; complete the web tests.</p>
+<h2>Where the code differs today</h2>
+<ul>
+<li><p>The code matches the plan: <code>ImportedImageUrl</code> exists on <code>RecipeFormViewModel</code> with the address validation, <code>Create.cshtml</code> carries it as a hidden field, the <code>Import</code> POST action (<code>RecipesController.cs:469-516</code>) returns the Create view without saving, the Create action imports the pending image only when no local photo was uploaded, and both <code>Create.cshtml</code> and <code>Edit.cshtml</code> render <code>_RecipeForm</code>.</p></li>
+<li><p>The mechanism: the <code>IsImportReview</code> flag is carried as a hidden field (<code>Create.cshtml:47</code>), the steps warning comes from <code>_RecipeForm.cshtml:45-47</code>, and the feedback for a missing name, ingredients or source address comes from <code>RecipesController.AddImportReviewValidationFeedback</code> (<code>RecipesController.cs:519-548</code>).</p></li>
+<li><p>The console apps named in the exclusions are archived.</p></li>
+</ul>

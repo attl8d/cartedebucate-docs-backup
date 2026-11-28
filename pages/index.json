@@ -1,12 +1,402 @@
 [
   {
-    "id": "cdc36de3-1037-4dab-bb45-1eb291d7ab41",
-    "name": "Test page for backup",
-    "updated_at": "2026-11-27T07:28:53.473686Z",
-    "created_at": "2026-11-27T07:28:12.937446Z",
+    "id": "96a5b764-1aa4-4f94-9516-d49d33a93d17",
+    "name": "Architecture",
+    "updated_at": "2026-11-28T10:27:35.935762+02:00",
+    "created_at": "2026-11-27T22:02:49.380299+02:00",
     "access": 0,
     "archived_at": null,
     "is_locked": false,
-    "file": "Test page for backup--cdc36de3.html"
+    "file": "Architecture--96a5b764.html"
+  },
+  {
+    "id": "d7e1ed0b-aa91-4473-8c61-d13f8b875b16",
+    "name": "How to: release the extension",
+    "updated_at": "2026-11-28T10:27:28.891570+02:00",
+    "created_at": "2026-11-28T10:22:41.459182+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "How to release the extension--d7e1ed0b.html"
+  },
+  {
+    "id": "abdb14b3-d4ac-4b43-baa6-fe88f6360541",
+    "name": "How to: test and deploy",
+    "updated_at": "2026-11-28T10:27:06.969542+02:00",
+    "created_at": "2026-11-28T10:22:40.541586+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "How to test and deploy--abdb14b3.html"
+  },
+  {
+    "id": "78c4cfc5-c607-4e3a-9ed4-5d688b2bb089",
+    "name": "Start here",
+    "updated_at": "2026-11-28T10:24:16.841135+02:00",
+    "created_at": "2026-11-27T20:58:41.730671+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "Start here--78c4cfc5.html"
+  },
+  {
+    "id": "630d008e-2546-42d8-8a38-ea3f18f4d118",
+    "name": "[DTD] 2026-11-27 Accounts: Forgot password (CDB-49)",
+    "updated_at": "2026-11-28T09:45:45.090695+02:00",
+    "created_at": "2026-11-27T21:00:49.959444+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[DTD] 2026-11-27 Accounts Forgot password CDB-49--630d008e.html"
+  },
+  {
+    "id": "6d0c7105-a367-4e90-a304-01c52326b0bc",
+    "name": "[HLD] 2026-09-01 Accounts: Web authentication (plan 5)",
+    "updated_at": "2026-11-28T08:26:30.493983+02:00",
+    "created_at": "2026-11-28T08:26:30.493973+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-01 Accounts Web authentication plan 5--6d0c7105.html"
+  },
+  {
+    "id": "2a67278f-abf5-4f3d-903e-eb8b8f154424",
+    "name": "[HLD] 2026-09-01 Backup: JSON backup in the web app (plan 4)",
+    "updated_at": "2026-11-28T08:26:29.529637+02:00",
+    "created_at": "2026-11-28T08:26:29.529624+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-01 Backup JSON backup in the web app plan 4--2a67278f.html"
+  },
+  {
+    "id": "4f1dfc50-72a4-4073-bc6a-197b11cf1898",
+    "name": "[HLD] 2026-09-01 Recipes: Pagination of list and search (plan 7)",
+    "updated_at": "2026-11-28T08:27:54.004117+02:00",
+    "created_at": "2026-11-28T08:27:54.004106+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-01 Recipes Pagination of list and search plan 7--4f1dfc50.html"
+  },
+  {
+    "id": "22db0d92-99fa-4035-9dec-0e7217e3e141",
+    "name": "[HLD] 2026-09-01 Recipes: Recipe summary refactor (plan 1)",
+    "updated_at": "2026-11-28T08:25:12.293665+02:00",
+    "created_at": "2026-11-28T08:25:12.293652+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-01 Recipes Recipe summary refactor plan 1--22db0d92.html"
+  },
+  {
+    "id": "831689c3-edfd-4331-b7be-018a9bbdb24c",
+    "name": "[HLD] 2026-09-01 Recipes: Service split (plan 6)",
+    "updated_at": "2026-11-28T08:27:53.116193+02:00",
+    "created_at": "2026-11-28T08:27:53.116179+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-01 Recipes Service split plan 6--831689c3.html"
+  },
+  {
+    "id": "e2509e54-8d3f-4e56-8878-e3e065a7ef01",
+    "name": "[HLD] 2026-09-01 Recipes: Summaries cleanup (plan 8)",
+    "updated_at": "2026-11-28T08:27:54.709942+02:00",
+    "created_at": "2026-11-28T08:27:54.709931+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-01 Recipes Summaries cleanup plan 8--e2509e54.html"
+  },
+  {
+    "id": "91c959dc-e1ef-43b1-9330-d8a348e76093",
+    "name": "[HLD] 2026-09-01 Web: MVC improvements (plan 3)",
+    "updated_at": "2026-11-28T08:26:27.259019+02:00",
+    "created_at": "2026-11-28T08:26:27.259009+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-01 Web MVC improvements plan 3--91c959dc.html"
+  },
+  {
+    "id": "6c84dfd0-e59d-4e35-8665-0a3b72ecec40",
+    "name": "[HLD] 2026-09-01 Web: MVC migration (plan 2)",
+    "updated_at": "2026-11-28T08:26:25.579418+02:00",
+    "created_at": "2026-11-28T08:26:25.579407+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-01 Web MVC migration plan 2--6c84dfd0.html"
+  },
+  {
+    "id": "105591bc-aa16-4710-a801-2a859b09b0f6",
+    "name": "[HLD] 2026-09-02 Backup: Versioned backup format (plan 9)",
+    "updated_at": "2026-11-28T08:27:57.644144+02:00",
+    "created_at": "2026-11-28T08:27:57.644130+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-02 Backup Versioned backup format plan 9--105591bc.html"
+  },
+  {
+    "id": "d762e762-73df-488e-b00b-9bcab6be5f5a",
+    "name": "[HLD] 2026-09-05 Photos: Database for photo metadata (plan 10)",
+    "updated_at": "2026-11-28T08:29:24.148012+02:00",
+    "created_at": "2026-11-28T08:29:24.148000+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-05 Photos Database for photo metadata plan 10--d762e762.html"
+  },
+  {
+    "id": "eb1a9e2c-15d6-4d61-9603-472bd87ab90e",
+    "name": "[HLD] 2026-09-05 Photos: Photo service roadmap (plan 11)",
+    "updated_at": "2026-11-28T08:29:25.013326+02:00",
+    "created_at": "2026-11-28T08:29:25.013312+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-05 Photos Photo service roadmap plan 11--eb1a9e2c.html"
+  },
+  {
+    "id": "b5473e01-fd06-4d18-a53f-366cdd8cfc7e",
+    "name": "[HLD] 2026-09-09 Extension: Edit the extracted recipe (plan 12)",
+    "updated_at": "2026-11-28T08:32:13.685785+02:00",
+    "created_at": "2026-11-28T08:32:13.685771+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-09 Extension Edit the extracted recipe plan 12--b5473e01.html"
+  },
+  {
+    "id": "345c6b22-9ad4-4246-8daa-3c47429957cd",
+    "name": "[HLD] 2026-09-10 Extension: Prepare the JavaScript for testing (plan 13)",
+    "updated_at": "2026-11-28T08:32:14.999461+02:00",
+    "created_at": "2026-11-28T08:32:14.999447+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-10 Extension Prepare the JavaScript for testing plan 13--345c6b22.html"
+  },
+  {
+    "id": "3d3d7d71-56a9-47d5-9814-a2ba7ea5b5bd",
+    "name": "[HLD] 2026-09-11 Extension: JavaScript tests (plan 14)",
+    "updated_at": "2026-11-28T08:33:56.894033+02:00",
+    "created_at": "2026-11-28T08:33:56.894020+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-11 Extension JavaScript tests plan 14--3d3d7d71.html"
+  },
+  {
+    "id": "b9c520da-5d7d-482c-8174-9161933717f7",
+    "name": "[HLD] 2026-09-15 Extension: Authentication hardening (plan 15)",
+    "updated_at": "2026-11-28T08:33:59.782363+02:00",
+    "created_at": "2026-11-27T21:41:08.342582+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-15 Extension Authentication hardening plan 15--b9c520da.html"
+  },
+  {
+    "id": "aceaf908-223e-4821-bfe5-631ee5049308",
+    "name": "[HLD] 2026-09-23 Quality: Code review defect remediation (plan 16)",
+    "updated_at": "2026-11-28T08:34:01.994246+02:00",
+    "created_at": "2026-11-27T21:41:09.252462+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-23 Quality Code review defect remediation plan 16--aceaf908.html"
+  },
+  {
+    "id": "25518bba-72b0-4fa4-a9b6-859c0034cdea",
+    "name": "[HLD] 2026-09-28 Extension: Save the edited recipe to the cookbook (plan 17)",
+    "updated_at": "2026-11-28T08:35:30.800268+02:00",
+    "created_at": "2026-11-27T21:41:48.131248+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-28 Extension Save the edited recipe to the cookbook plan 17--25518bba.html"
+  },
+  {
+    "id": "bf8d19fc-706b-4935-b835-a4eca68b454e",
+    "name": "[HLD] 2026-09-28 Extension: Side panel instead of the popup (plan 18)",
+    "updated_at": "2026-11-28T08:35:49.307951+02:00",
+    "created_at": "2026-11-27T21:42:32.502287+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-28 Extension Side panel instead of the popup plan 18--bf8d19fc.html"
+  },
+  {
+    "id": "8d813b12-15c9-4c22-9c01-72bdab95dbe2",
+    "name": "[HLD] 2026-09-30 Extension: Duplicate check before saving (plan 19)",
+    "updated_at": "2026-11-28T08:35:56.507232+02:00",
+    "created_at": "2026-11-27T21:43:22.963025+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-09-30 Extension Duplicate check before saving plan 19--8d813b12.html"
+  },
+  {
+    "id": "7cae0f5c-0d6e-4dbb-aea7-6e0dcc3ab924",
+    "name": "[HLD] 2026-10-06 Photos: Foundations, contracts and validation (plan 11A)",
+    "updated_at": "2026-11-28T08:29:25.810284+02:00",
+    "created_at": "2026-11-28T08:29:25.810271+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-10-06 Photos Foundations contracts and validation plan 11A--7cae0f5c.html"
+  },
+  {
+    "id": "a2ca9066-a719-4b26-8525-aa096b1db482",
+    "name": "[HLD] 2026-10-07 Photos: File storage (plan 11B)",
+    "updated_at": "2026-11-28T08:30:43.863384+02:00",
+    "created_at": "2026-11-28T08:30:43.863371+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-10-07 Photos File storage plan 11B--a2ca9066.html"
+  },
+  {
+    "id": "cd83607c-e1a9-4988-afa8-d57bb4b4bedd",
+    "name": "[HLD] 2026-10-08 Photos: Photo service operations (plan 11C)",
+    "updated_at": "2026-11-28T08:30:51.561871+02:00",
+    "created_at": "2026-11-28T08:30:51.561861+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-10-08 Photos Photo service operations plan 11C--cd83607c.html"
+  },
+  {
+    "id": "d28ca71f-3a69-491c-a9e1-73a8df6bda9a",
+    "name": "[HLD] 2026-10-09 Photos: Deleting photos with the recipe (plan 11D)",
+    "updated_at": "2026-11-28T08:30:52.643272+02:00",
+    "created_at": "2026-11-28T08:30:52.643260+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-10-09 Photos Deleting photos with the recipe plan 11D--d28ca71f.html"
+  },
+  {
+    "id": "869bd781-0f04-4ffd-85f6-8e8028e6dba8",
+    "name": "[HLD] 2026-10-12 Photos: Reconciliation of photo files (plan 11E)",
+    "updated_at": "2026-11-28T08:30:53.290515+02:00",
+    "created_at": "2026-11-28T08:30:53.290504+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-10-12 Photos Reconciliation of photo files plan 11E--869bd781.html"
+  },
+  {
+    "id": "d0c4028a-0dc6-401a-8156-d670932fa24a",
+    "name": "[HLD] 2026-10-13 Photos: Composition and final check (plan 11F)",
+    "updated_at": "2026-11-28T08:32:12.209695+02:00",
+    "created_at": "2026-11-28T08:32:12.209682+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-10-13 Photos Composition and final check plan 11F--d0c4028a.html"
+  },
+  {
+    "id": "735c437f-0681-4ed3-aaaa-f88dfbd28938",
+    "name": "[HLD] 2026-11-06 Recipes: Print saved recipes (plan 20)",
+    "updated_at": "2026-11-28T08:37:05.485117+02:00",
+    "created_at": "2026-11-28T08:37:05.485104+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-11-06 Recipes Print saved recipes plan 20--735c437f.html"
+  },
+  {
+    "id": "0383523c-a054-4950-a96e-2451954c3e2b",
+    "name": "[HLD] 2026-11-09 Photos: Recipe photos in the web app and the extension (plan 21)",
+    "updated_at": "2026-11-28T08:37:07.460533+02:00",
+    "created_at": "2026-11-27T21:43:59.781013+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-11-09 Photos Recipe photos in the web app and the extension plan 21--0383523c.html"
+  },
+  {
+    "id": "da20ae30-8c49-4ed0-a43f-bd37ba5a1151",
+    "name": "[HLD] 2026-11-10 Accounts: Presentation page and sign-in experience (plan 22)",
+    "updated_at": "2026-11-28T08:37:09.700278+02:00",
+    "created_at": "2026-11-27T21:45:13.101444+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-11-10 Accounts Presentation page and sign-in experience plan 22--da20ae30.html"
+  },
+  {
+    "id": "e84c9f40-8951-4e8c-be66-0aa152d0ee7d",
+    "name": "[HLD] 2026-11-12 Recipes: Optional source address and steps (plan 23)",
+    "updated_at": "2026-11-28T08:38:23.100911+02:00",
+    "created_at": "2026-11-28T08:38:23.100898+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-11-12 Recipes Optional source address and steps plan 23--e84c9f40.html"
+  },
+  {
+    "id": "a6caf70b-946f-4968-a2ff-07b0efbd87a1",
+    "name": "[HLD] 2026-11-13 Recipes: Shared recipe form and review before saving an import (plan 24)",
+    "updated_at": "2026-11-28T08:38:23.900639+02:00",
+    "created_at": "2026-11-28T08:38:23.900627+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-11-13 Recipes Shared recipe form and review before saving an import p--a6caf70b.html"
+  },
+  {
+    "id": "4322addb-9eca-4320-ab12-60afbf5619b6",
+    "name": "[HLD] 2026-11-18 Accounts: Account menu and Settings page (plan 25)",
+    "updated_at": "2026-11-28T08:38:24.824027+02:00",
+    "created_at": "2026-11-28T08:38:24.824015+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-11-18 Accounts Account menu and Settings page plan 25--4322addb.html"
+  },
+  {
+    "id": "36dcc846-e538-4204-8137-f6f00ed2fb07",
+    "name": "[HLD] 2026-11-19 Accounts: Email registration, verification and email change (plan 26)",
+    "updated_at": "2026-11-28T08:42:01.360085+02:00",
+    "created_at": "2026-11-27T21:47:41.179895+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-11-19 Accounts Email registration verification and email change plan --36dcc846.html"
+  },
+  {
+    "id": "e3105556-3642-4273-bff2-acfd194514ca",
+    "name": "[HLD] 2026-11-26 Accounts: Global session invalidation (plan 27, CDB-50)",
+    "updated_at": "2026-11-28T08:42:05.128392+02:00",
+    "created_at": "2026-11-27T21:19:58.482017+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-11-26 Accounts Global session invalidation plan 27 CDB-50--e3105556.html"
+  },
+  {
+    "id": "940d7a75-0064-4311-818b-ce2f5d21a51b",
+    "name": "[HLD] 2026-11-27 Accounts: Forgot password (CDB-49)",
+    "updated_at": "2026-11-28T09:44:53.046101+02:00",
+    "created_at": "2026-11-27T20:59:41.533751+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-11-27 Accounts Forgot password CDB-49--940d7a75.html"
+  },
+  {
+    "id": "34398fb5-cf6f-4f00-b1f7-ac3ec8dfa239",
+    "name": "[PRD] 2026-11-27 Accounts: Forgot password (CDB-49)",
+    "updated_at": "2026-11-28T08:19:45.499700+02:00",
+    "created_at": "2026-11-27T20:59:06.416527+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[PRD] 2026-11-27 Accounts Forgot password CDB-49--34398fb5.html"
   }
 ]

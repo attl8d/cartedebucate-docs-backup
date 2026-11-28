@@ -1,0 +1,54 @@
+<p><strong>Status:</strong> Ready. Checked against origin/main at commit a009403. The date in the name is the day the plan was first committed.</p>
+<h2>Goal and behaviour</h2>
+<p>Add an account menu to every signed-in page and a dedicated Settings page. The menu replaces the separate username badge and the Logout control in the header.</p>
+<h3>Account menu</h3>
+<ul>
+<li><p>Shown on every page that uses the signed-in layout. Public and sign-in pages are unchanged.</p></li>
+<li><p>The trigger sits at the right of the navigation: an account icon, the user's name when space allows, and a sign that it opens a menu.</p></li>
+<li><p>The dropdown holds a non-interactive identity header, a divider, a <strong>Settings</strong> link and a <strong>Log out</strong> button.</p></li>
+<li><p>The top-level <strong>Backup JSON</strong> item is removed. Import and export are reached only through Account menu, Settings, Data and Backup. "Import from URL" stays in the main menu, since it is unrelated to backup.</p></li>
+<li><p>Works with mouse, touch and keyboard. A long name is cut or wrapped in a controlled way and never pushes the navigation off screen.</p></li>
+</ul>
+<h3>Settings page, exactly three sections in this order</h3>
+<table><tbody>
+<tr><th><p>Section</p></th><th><p>In this version</p></th></tr>
+<tr><td><p>Preferences</p></td><td><p>Deliberately empty, with a short "coming later" message that may mention language, measurement units and appearance. No controls, not even disabled ones.</p></td></tr>
+<tr><td><p>Data and Backup</p></td><td><p>The existing JSON export and JSON import, moved from the standalone Backup page. The only functional section. Two separate forms. The file input stays visible.</p></td></tr>
+<tr><td><p>Account</p></td><td><p>Two placeholder rows, Change password and Delete account, clearly not functional. No active-looking buttons, and in particular no enabled red Delete button.</p></td></tr>
+</tbody></table>
+<ul>
+<li><p>The old <code>/RecipeBackups</code> address redirects to Settings, so bookmarks still work and there is only one backup UI.</p></li>
+<li><p>Import success, import failure, missing file and export failure all return to Settings and show the existing shared alert.</p></li>
+<li><p>Signed-out users cannot open Settings or use the backup operations.</p></li>
+<li><p>Visible text is Romanian, matching the signed-in app.</p></li>
+</ul>
+<h2>Out of scope</h2>
+<ul>
+<li><p>Changing the backup format, which recipes are exported, import validation, duplicate handling, messages or the file name.</p></li>
+<li><p>Changing how logout works.</p></li>
+<li><p>Building change password, delete account or any preference.</p></li>
+<li><p>Database tables, columns, migrations, repositories or services.</p></li>
+<li><p>The public, login and register layouts. The console apps and the Chrome extension, completely.</p></li>
+<li><p>A new icon library or custom JavaScript where Bootstrap already does the job.</p></li>
+</ul>
+<h2>Design</h2>
+<ol>
+<li><p><strong>The menu lives in the shared layout</strong>, <code>Views/Shared/_Layout.cshtml</code>, not in individual views, and uses the bundled Bootstrap dropdown.</p></li>
+<li><p><strong>Log out stays a POST form</strong> to the existing <code>AccountController.Logout</code> with anti-forgery protection. It is never turned into a link. Settings is a normal link. The identity header is not a second Settings link, to avoid duplicate targets.</p></li>
+<li><p><strong>New <code>SettingsController</code></strong> with <code>[Authorize]</code> at controller level and a GET <code>Index</code> at <code>/Settings</code>. It has no backup dependency, no account dependency and no write action. No view model and no stored state for placeholders.</p></li>
+<li><p><strong>Backup logic is not duplicated.</strong> The Settings forms post to the existing <code>RecipeBackupsController.Export</code> and <code>Import</code> actions and keep the <code>backupFile</code> field name, the JSON accept filter and <code>multipart/form-data</code>.</p></li>
+<li><p><strong>Only navigation changes in <code>RecipeBackupsController</code>:</strong> its <code>Index</code> becomes a redirect to Settings, and the outcomes that return to it return to Settings instead. Service calls, logging, messages and file construction are untouched. The old view <code>Views/RecipeBackups/Index.cshtml</code> is deleted.</p></li>
+<li><p><strong>Styling reuses the app's tokens</strong> (<code>--cb-surface</code>, <code>--cb-text</code>, <code>--cb-muted</code>, <code>--cb-primary</code>, <code>--cb-border</code>) in <code>wwwroot/css/site.css</code>, with no global selectors that could change other pages. The mockups supplied are references for structure only.</p></li>
+<li><p><strong>Accessibility:</strong> one <code>h1</code>, then <code>h2</code> per section; decorative icons hidden from assistive technology; states never shown by colour or icon alone; visible keyboard focus; no nested interactive controls; no horizontal scrolling on phones.</p></li>
+</ol>
+<h2>Steps as planned</h2>
+<p>7 steps: lock authorization and navigation in tests; add the Settings endpoint and page shell; replace the identity controls with the dropdown; move the backup forms; route backup outcomes to Settings and remove the old page; responsive styling; complete the tests. The plan says not to build a large page-rendering test harness just to check navigation text, and lists manual desktop, phone and accessibility checks instead.</p>
+<h2>Where the code differs today</h2>
+<ul>
+<li><p>The menu and the backup move are in the code as planned: the dropdown in <code>_Layout.cshtml</code> with <code>Setări</code> and <code>Deconectare</code>, the two backup forms on the Settings page, and no <code>Views/RecipeBackups</code>.</p></li>
+<li><p>The account menu shows the user's email address, because the name claim is the email (plan 26).</p></li>
+<li><p><strong>Preferences is not empty.</strong> It has a language choice (<code>SettingsController.UpdatePreferredCulture</code>). The choice is saved in <code>Users.PreferredCulture</code> and mirrored into the culture cookie (<code>SettingsController.cs:69-77</code>). It comes from plan 26.</p></li>
+<li><p><strong>Account is not only placeholders.</strong> It has a working change of email address with confirmation by email (<code>RequestEmailChange</code>, <code>ConfirmEmailChange</code> and related actions, plan 26), with the views <code>EmailChangePending</code>, <code>ConfirmEmailChange</code>, <code>EmailChangeInvalid</code> and <code>EmailChangeExpired</code>. Change password and Delete account are still "În curând" placeholders.</p></li>
+<li><p>So <code>SettingsController</code> has write actions and a view model (<code>SettingsIndexViewModel</code>), which this plan rules out for its own version.</p></li>
+<li><p>Some Settings and menu text is hard-coded Romanian and appears in Romanian even when the interface is English: the menu items "Setări" and "Deconectare", the headings "Date și backup" and "Cont", and the placeholder rows. Other Settings strings come from resources.</p></li>
+</ul>
