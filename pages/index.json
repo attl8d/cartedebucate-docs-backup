@@ -2,12 +2,22 @@
   {
     "id": "96a5b764-1aa4-4f94-9516-d49d33a93d17",
     "name": "Architecture",
-    "updated_at": "2026-11-28T10:27:35.935762+02:00",
+    "updated_at": "2026-11-28T19:07:05.410397+02:00",
     "created_at": "2026-11-27T22:02:49.380299+02:00",
     "access": 0,
     "archived_at": null,
     "is_locked": false,
     "file": "Architecture--96a5b764.html"
+  },
+  {
+    "id": "005efa3a-b738-4d9d-96de-bf9698fac86c",
+    "name": "Architecture: Frontend",
+    "updated_at": "2026-11-29T08:31:09.593973+02:00",
+    "created_at": "2026-11-28T18:53:23.826364+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "Architecture Frontend--005efa3a.html"
   },
   {
     "id": "d7e1ed0b-aa91-4473-8c61-d13f8b875b16",
@@ -30,9 +40,19 @@
     "file": "How to test and deploy--abdb14b3.html"
   },
   {
+    "id": "cd66405b-4c13-429f-9341-45bfaa85eca4",
+    "name": "Roadmap: Web UI",
+    "updated_at": "2026-11-28T19:58:35.647157+02:00",
+    "created_at": "2026-11-28T18:51:56.059933+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "Roadmap Web UI--cd66405b.html"
+  },
+  {
     "id": "78c4cfc5-c607-4e3a-9ed4-5d688b2bb089",
     "name": "Start here",
-    "updated_at": "2026-11-28T10:24:16.841135+02:00",
+    "updated_at": "2026-11-29T08:56:06.892386+02:00",
     "created_at": "2026-11-27T20:58:41.730671+02:00",
     "access": 0,
     "archived_at": null,
@@ -40,9 +60,19 @@
     "file": "Start here--78c4cfc5.html"
   },
   {
+    "id": "b8fac045-0c27-4a74-9834-15d00e8537cf",
+    "name": "[BRIEF] 2026-11-23 Mobile: iOS and Android apps (CDB-54)",
+    "updated_at": "2026-11-28T14:15:43.705763+02:00",
+    "created_at": "2026-11-28T13:06:21.130902+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[BRIEF] 2026-11-23 Mobile iOS and Android apps CDB-54--b8fac045.html"
+  },
+  {
     "id": "630d008e-2546-42d8-8a38-ea3f18f4d118",
     "name": "[DTD] 2026-11-27 Accounts: Forgot password (CDB-49)",
-    "updated_at": "2026-11-28T09:45:45.090695+02:00",
+    "updated_at": "2026-11-28T11:47:40.238493+02:00",
     "created_at": "2026-11-27T21:00:49.959444+02:00",
     "access": 0,
     "archived_at": null,
@@ -382,7 +412,7 @@
   {
     "id": "940d7a75-0064-4311-818b-ce2f5d21a51b",
     "name": "[HLD] 2026-11-27 Accounts: Forgot password (CDB-49)",
-    "updated_at": "2026-11-28T09:44:53.046101+02:00",
+    "updated_at": "2026-11-28T11:19:01.954815+02:00",
     "created_at": "2026-11-27T20:59:41.533751+02:00",
     "access": 0,
     "archived_at": null,
