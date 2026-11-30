@@ -42,7 +42,7 @@
   {
     "id": "cd66405b-4c13-429f-9341-45bfaa85eca4",
     "name": "Roadmap: Web UI",
-    "updated_at": "2026-11-28T19:58:35.647157+02:00",
+    "updated_at": "2026-11-29T20:24:02.792544+02:00",
     "created_at": "2026-11-28T18:51:56.059933+02:00",
     "access": 0,
     "archived_at": null,
@@ -52,7 +52,7 @@
   {
     "id": "78c4cfc5-c607-4e3a-9ed4-5d688b2bb089",
     "name": "Start here",
-    "updated_at": "2026-11-29T08:56:06.892386+02:00",
+    "updated_at": "2026-11-30T09:11:58.922118+02:00",
     "created_at": "2026-11-27T20:58:41.730671+02:00",
     "access": 0,
     "archived_at": null,
@@ -78,6 +78,16 @@
     "archived_at": null,
     "is_locked": false,
     "file": "[DTD] 2026-11-27 Accounts Forgot password CDB-49--630d008e.html"
+  },
+  {
+    "id": "99d9b3cd-1df2-44cc-8a0d-87d916bb0042",
+    "name": "[DTD] 2026-11-29 Web: Web repo setup (CDB-11)",
+    "updated_at": "2026-11-30T09:09:44.932139+02:00",
+    "created_at": "2026-11-30T09:09:44.932122+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[DTD] 2026-11-29 Web Web repo setup CDB-11--99d9b3cd.html"
   },
   {
     "id": "6d0c7105-a367-4e90-a304-01c52326b0bc",
@@ -418,6 +428,16 @@
     "archived_at": null,
     "is_locked": false,
     "file": "[HLD] 2026-11-27 Accounts Forgot password CDB-49--940d7a75.html"
+  },
+  {
+    "id": "cfb9efd5-2c46-4758-8bda-e4b09e07d9df",
+    "name": "[HLD] 2026-11-29 Web: Web repo setup (CDB-11)",
+    "updated_at": "2026-11-30T09:13:28.869715+02:00",
+    "created_at": "2026-11-29T17:26:57.558288+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-11-29 Web Web repo setup CDB-11--cfb9efd5.html"
   },
   {
     "id": "34398fb5-cf6f-4f00-b1f7-ac3ec8dfa239",
