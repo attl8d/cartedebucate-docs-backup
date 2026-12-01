@@ -12,7 +12,7 @@
   {
     "id": "005efa3a-b738-4d9d-96de-bf9698fac86c",
     "name": "Architecture: Frontend",
-    "updated_at": "2026-11-29T08:31:09.593973+02:00",
+    "updated_at": "2026-12-01T07:51:34.269440+02:00",
     "created_at": "2026-11-28T18:53:23.826364+02:00",
     "access": 0,
     "archived_at": null,
@@ -32,7 +32,7 @@
   {
     "id": "abdb14b3-d4ac-4b43-baa6-fe88f6360541",
     "name": "How to: test and deploy",
-    "updated_at": "2026-11-28T10:27:06.969542+02:00",
+    "updated_at": "2026-12-01T08:53:07.891251+02:00",
     "created_at": "2026-11-28T10:22:40.541586+02:00",
     "access": 0,
     "archived_at": null,
@@ -42,7 +42,7 @@
   {
     "id": "cd66405b-4c13-429f-9341-45bfaa85eca4",
     "name": "Roadmap: Web UI",
-    "updated_at": "2026-11-29T20:24:02.792544+02:00",
+    "updated_at": "2026-12-01T07:02:15.108865+02:00",
     "created_at": "2026-11-28T18:51:56.059933+02:00",
     "access": 0,
     "archived_at": null,
@@ -52,10 +52,10 @@
   {
     "id": "78c4cfc5-c607-4e3a-9ed4-5d688b2bb089",
     "name": "Start here",
-    "updated_at": "2026-11-30T09:11:58.922118+02:00",
+    "updated_at": "2026-12-01T08:56:06.225459+02:00",
     "created_at": "2026-11-27T20:58:41.730671+02:00",
     "access": 0,
-    "archived_at": null,
+    "archived_at": "2026-12-01T08:56:06.216423+02:00",
     "is_locked": false,
     "file": "Start here--78c4cfc5.html"
   },
@@ -82,7 +82,7 @@
   {
     "id": "99d9b3cd-1df2-44cc-8a0d-87d916bb0042",
     "name": "[DTD] 2026-11-29 Web: Web repo setup (CDB-11)",
-    "updated_at": "2026-11-30T09:09:44.932139+02:00",
+    "updated_at": "2026-12-01T06:53:25.414446+02:00",
     "created_at": "2026-11-30T09:09:44.932122+02:00",
     "access": 0,
     "archived_at": null,
