@@ -12,7 +12,7 @@
   {
     "id": "005efa3a-b738-4d9d-96de-bf9698fac86c",
     "name": "Architecture: Frontend",
-    "updated_at": "2026-12-01T07:51:34.269440+02:00",
+    "updated_at": "2026-12-01T20:04:37.807985+02:00",
     "created_at": "2026-11-28T18:53:23.826364+02:00",
     "access": 0,
     "archived_at": null,
@@ -32,7 +32,7 @@
   {
     "id": "abdb14b3-d4ac-4b43-baa6-fe88f6360541",
     "name": "How to: test and deploy",
-    "updated_at": "2026-12-01T08:53:07.891251+02:00",
+    "updated_at": "2026-12-01T19:54:06.789462+02:00",
     "created_at": "2026-11-28T10:22:40.541586+02:00",
     "access": 0,
     "archived_at": null,
@@ -42,7 +42,7 @@
   {
     "id": "cd66405b-4c13-429f-9341-45bfaa85eca4",
     "name": "Roadmap: Web UI",
-    "updated_at": "2026-12-01T07:02:15.108865+02:00",
+    "updated_at": "2026-12-01T19:55:06.357706+02:00",
     "created_at": "2026-11-28T18:51:56.059933+02:00",
     "access": 0,
     "archived_at": null,
