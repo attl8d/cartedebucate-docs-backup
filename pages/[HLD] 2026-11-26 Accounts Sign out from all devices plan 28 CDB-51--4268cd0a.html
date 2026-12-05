@@ -1,0 +1,27 @@
+<p><strong>Status:</strong> Ready. Checked against branch cdb-51-sign-out-all-devices at commit a93c2c0 (pull request #34, not merged yet). The date in the name is the day the plan was first committed. Ticket: CDB-51.</p>
+<h2>Goal and behaviour</h2>
+<p>A signed-in user can sign out every session of their own account from the Settings page. One action makes invalid the current browser cookie, cookies in other browsers and on other devices, the Chrome extension's JWTs, and extension sign-in codes not yet exchanged. The current browser is then signed out and sent to Login. The user can sign in again normally, and credentials issued afterwards stay valid.</p>
+<p>It builds on the SecurityVersion invalidation of plan 27 (CDB-50) and adds no other revocation mechanism.</p>
+<h2>Out of scope</h2>
+<ul><li><p>Password change or reset, and any link to them.</p></li><li><p>Account deletion.</p></li><li><p>Session lists, per-device revocation, refresh tokens.</p></li><li><p>Real-time notice to other clients (WebSockets, SignalR, polling) and emails.</p></li><li><p>New columns, migrations, repositories, caches or background services.</p></li></ul>
+<h2>Design</h2>
+<h3>Decisions</h3>
+<p><strong>Endpoint.</strong> POST /Account/SignOutFromAllDevices on AccountController, beside Logout. AccountController is public because it also serves Login and Register, so the action carries [Authorize], [HttpPost] and [ValidateAntiForgeryToken]. No GET, and no user id from the route, form or query.</p>
+<p><strong>Identity.</strong> Exactly one positive NameIdentifier claim. Anything else returns Forbid without calling the invalidation.</p>
+<p><strong>Order.</strong> Invalidate first with IGlobalSessionInvalidationService.InvalidateAllSessions, then clear the request's authentication context, then SignOutAsync on the cookie scheme, then redirect to Login. If the cookie removal failed after the increment, that cookie is already stale on its next request.</p>
+<p><strong>Failure.</strong> When invalidation returns false, the session is kept, a localized error goes to TempData and the user returns to Settings. An exception is not caught and reaches the normal error pipeline. Logs carry the numeric user id only.</p>
+<p><strong>Repeated requests.</strong> No locks or idempotency store. The database-side increment is atomic, and two increments are as safe as one.</p>
+<p><strong>Settings.</strong> A new Security section with a title, a description that names every browser, device and extension including the current session, and a destructive button. Texts in SharedResource.resx (Romanian) and SharedResource.en-US.resx.</p>
+<p><strong>Confirmation.</strong> Progressive enhancement in site.js: window.confirm with a localized text from a data- attribute, then the form is marked busy, the button disabled and a second submit ignored. The server stays the authority.</p>
+<p><strong>Chrome extension.</strong> No change needed. A 401 already removes the stored token and shows the sign-in screen, while network and 5xx failures keep it.</p>
+<h2>Phases</h2>
+<table><tbody><tr><th><p>Phase</p></th><th><p>What</p></th><th><p>Main files</p></th></tr>
+<tr><td><p>1</p></td><td><p>The action and controller tests</p></td><td><p>AccountController.cs, AccountControllerTests.cs</p></td></tr>
+<tr><td><p>2</p></td><td><p>Security section and texts</p></td><td><p>Settings/Index.cshtml, SharedResource.resx, SharedResource.en-US.resx, SharedMessages.cs</p></td></tr>
+<tr><td><p>3</p></td><td><p>Confirmation and duplicate-submit protection</p></td><td><p>site.js</p></td></tr>
+<tr><td><p>4</p></td><td><p>Review of the extension's behaviour</p></td><td><p>none in production</p></td></tr>
+<tr><td><p>5</p></td><td><p>Pipeline tests: authorization, anti-forgery, cross-client invalidation, signing in again</p></td><td><p>AuthenticationPipelineTests.cs</p></td></tr></tbody></table>
+<h2>Test matrix</h2>
+<ul><li><p>Success: invalidation called with the claim's user id before the local sign-out, cookie removed, redirect to Login.</p></li><li><p>Missing, duplicate or invalid user id claim: Forbid, nothing invalidated.</p></li><li><p>Invalidation returns false or throws: no local sign-out, no success redirect.</p></li><li><p>Anonymous call, GET, missing anti-forgery token: rejected, nothing changed.</p></li><li><p>After the action, the old cookie and the old extension JWT are rejected, another user's sessions stay valid, and a new sign-in works.</p></li></ul>
+<h2>Where the code differs today</h2>
+<ul><li><p>The commit also changes CarteDeBucate.ChromeExtension/edit.js, although the plan said no production extension change was needed. The recipe editor now listens to chrome.storage.onChanged, like the side panel. It is not needed for this feature, and its test only matches the source text. Kept on purpose and explained in pull request #34 (decided by Attila, 2026-12-04).</p></li><li><p>The confirmation script in site.js has no automated test.</p></li><li><p>Everything else matches the plan.</p></li></ul>

@@ -2,7 +2,7 @@
   {
     "id": "96a5b764-1aa4-4f94-9516-d49d33a93d17",
     "name": "Architecture",
-    "updated_at": "2026-11-28T19:07:05.410397+02:00",
+    "updated_at": "2026-12-04T17:08:47.197068+02:00",
     "created_at": "2026-11-27T22:02:49.380299+02:00",
     "access": 0,
     "archived_at": null,
@@ -72,7 +72,7 @@
   {
     "id": "630d008e-2546-42d8-8a38-ea3f18f4d118",
     "name": "[DTD] 2026-11-27 Accounts: Forgot password (CDB-49)",
-    "updated_at": "2026-11-28T11:47:40.238493+02:00",
+    "updated_at": "2026-12-04T14:33:01.472568+02:00",
     "created_at": "2026-11-27T21:00:49.959444+02:00",
     "access": 0,
     "archived_at": null,
@@ -410,6 +410,16 @@
     "file": "[HLD] 2026-11-19 Accounts Email registration verification and email change plan --36dcc846.html"
   },
   {
+    "id": "b74ef7d2-fc32-4924-9e41-267cf2505a07",
+    "name": "[HLD] 2026-11-26 Accounts: Change password (plan 29, CDB-16)",
+    "updated_at": "2026-12-04T12:25:30.593609+02:00",
+    "created_at": "2026-12-04T12:25:30.593597+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-11-26 Accounts Change password plan 29 CDB-16--b74ef7d2.html"
+  },
+  {
     "id": "e3105556-3642-4273-bff2-acfd194514ca",
     "name": "[HLD] 2026-11-26 Accounts: Global session invalidation (plan 27, CDB-50)",
     "updated_at": "2026-11-28T08:42:05.128392+02:00",
@@ -420,9 +430,19 @@
     "file": "[HLD] 2026-11-26 Accounts Global session invalidation plan 27 CDB-50--e3105556.html"
   },
   {
+    "id": "4268cd0a-2266-4847-820f-4c589bdffb0e",
+    "name": "[HLD] 2026-11-26 Accounts: Sign out from all devices (plan 28, CDB-51)",
+    "updated_at": "2026-12-04T12:25:29.804919+02:00",
+    "created_at": "2026-12-04T12:25:29.804905+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-11-26 Accounts Sign out from all devices plan 28 CDB-51--4268cd0a.html"
+  },
+  {
     "id": "940d7a75-0064-4311-818b-ce2f5d21a51b",
     "name": "[HLD] 2026-11-27 Accounts: Forgot password (CDB-49)",
-    "updated_at": "2026-11-28T11:19:01.954815+02:00",
+    "updated_at": "2026-12-04T11:24:44.755374+02:00",
     "created_at": "2026-11-27T20:59:41.533751+02:00",
     "access": 0,
     "archived_at": null,
@@ -442,7 +462,7 @@
   {
     "id": "34398fb5-cf6f-4f00-b1f7-ac3ec8dfa239",
     "name": "[PRD] 2026-11-27 Accounts: Forgot password (CDB-49)",
-    "updated_at": "2026-11-28T08:19:45.499700+02:00",
+    "updated_at": "2026-12-04T11:47:01.940860+02:00",
     "created_at": "2026-11-27T20:59:06.416527+02:00",
     "access": 0,
     "archived_at": null,
