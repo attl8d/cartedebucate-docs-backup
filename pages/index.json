@@ -2,7 +2,7 @@
   {
     "id": "96a5b764-1aa4-4f94-9516-d49d33a93d17",
     "name": "Architecture",
-    "updated_at": "2026-12-04T17:08:47.197068+02:00",
+    "updated_at": "2026-12-05T15:54:44.328731+02:00",
     "created_at": "2026-11-27T22:02:49.380299+02:00",
     "access": 0,
     "archived_at": null,
@@ -12,7 +12,7 @@
   {
     "id": "005efa3a-b738-4d9d-96de-bf9698fac86c",
     "name": "Architecture: Frontend",
-    "updated_at": "2026-12-03T21:37:09.952099+02:00",
+    "updated_at": "2026-12-05T21:42:18.837916+02:00",
     "created_at": "2026-11-28T18:53:23.826364+02:00",
     "access": 0,
     "archived_at": null,
@@ -20,9 +20,29 @@
     "file": "Architecture Frontend--005efa3a.html"
   },
   {
+    "id": "9005759a-9e5b-4dcb-9978-542dd177163c",
+    "name": "Design: component markup (reference)",
+    "updated_at": "2026-12-05T20:07:58.197505+02:00",
+    "created_at": "2026-12-05T20:06:44.948262+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "Design component markup reference--9005759a.html"
+  },
+  {
+    "id": "bd47ca63-5667-49ed-a571-4181cd43f110",
+    "name": "Design: foundations and components (M · Contur)",
+    "updated_at": "2026-12-06T09:57:32.492734+02:00",
+    "created_at": "2026-12-05T19:32:48.169814+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "Design foundations and components M  Contur--bd47ca63.html"
+  },
+  {
     "id": "d7e1ed0b-aa91-4473-8c61-d13f8b875b16",
     "name": "How to: release the extension",
-    "updated_at": "2026-11-28T10:27:28.891570+02:00",
+    "updated_at": "2026-12-05T15:55:46.244938+02:00",
     "created_at": "2026-11-28T10:22:41.459182+02:00",
     "access": 0,
     "archived_at": null,
@@ -42,7 +62,7 @@
   {
     "id": "cd66405b-4c13-429f-9341-45bfaa85eca4",
     "name": "Roadmap: Web UI",
-    "updated_at": "2026-12-01T19:55:06.357706+02:00",
+    "updated_at": "2026-12-05T16:38:43.612891+02:00",
     "created_at": "2026-11-28T18:51:56.059933+02:00",
     "access": 0,
     "archived_at": null,
@@ -412,7 +432,7 @@
   {
     "id": "b74ef7d2-fc32-4924-9e41-267cf2505a07",
     "name": "[HLD] 2026-11-26 Accounts: Change password (plan 29, CDB-16)",
-    "updated_at": "2026-12-04T12:25:30.593609+02:00",
+    "updated_at": "2026-12-05T14:22:55.875911+02:00",
     "created_at": "2026-12-04T12:25:30.593597+02:00",
     "access": 0,
     "archived_at": null,
@@ -460,6 +480,26 @@
     "file": "[HLD] 2026-11-29 Web Web repo setup CDB-11--cfb9efd5.html"
   },
   {
+    "id": "c559d12a-34f9-4862-8560-7085891c3e5d",
+    "name": "[HLD] 2026-12-05 Web UI: Components (CDB-58)",
+    "updated_at": "2026-12-06T10:21:20.050721+02:00",
+    "created_at": "2026-12-05T19:38:09.056542+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-12-05 Web UI Components CDB-58--c559d12a.html"
+  },
+  {
+    "id": "32cc91c7-f756-4cc6-bdae-adba97546238",
+    "name": "[HLD] 2026-12-05 Web UI: Design tokens (CDB-56)",
+    "updated_at": "2026-12-06T09:42:00.613021+02:00",
+    "created_at": "2026-12-05T19:32:50.810492+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-12-05 Web UI Design tokens CDB-56--32cc91c7.html"
+  },
+  {
     "id": "34398fb5-cf6f-4f00-b1f7-ac3ec8dfa239",
     "name": "[PRD] 2026-11-27 Accounts: Forgot password (CDB-49)",
     "updated_at": "2026-12-04T11:47:01.940860+02:00",
@@ -468,5 +508,15 @@
     "archived_at": null,
     "is_locked": false,
     "file": "[PRD] 2026-11-27 Accounts Forgot password CDB-49--34398fb5.html"
+  },
+  {
+    "id": "cdf52110-f811-4337-b02b-4c44cadda4ef",
+    "name": "[PRD] 2026-12-05 Account: Delete account from Settings (CDB-17)",
+    "updated_at": "2026-12-05T15:06:30.048348+02:00",
+    "created_at": "2026-12-05T14:21:11.192447+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[PRD] 2026-12-05 Account Delete account from Settings CDB-17--cdf52110.html"
   }
 ]
