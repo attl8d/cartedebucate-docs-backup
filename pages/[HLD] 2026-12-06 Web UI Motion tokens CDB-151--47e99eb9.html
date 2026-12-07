@@ -1,0 +1,290 @@
+<p><strong>Status: Ready</strong></p>
+<p>Work item: <a href="https://app.plane.so/cartedebucate/browse/CDB-151/" rel="noopener noreferrer">CDB-151 UI: Motion tokens</a>. No PRD: users never see this item. No separate DTD: the mapping and value tables below are the whole DTD. Values come from the page <a href="https://app.plane.so/cartedebucate/projects/79a91058-4927-469c-a296-cf8b04f74799/pages/bd47ca63-5667-49ed-a571-4181cd43f110" rel="noopener noreferrer">Design: foundations and components (M · Contur)</a>, Part 1 Motion and Part 3 waiting signs. Code checked against CarteDeBucate-Web d097cec; Tailwind 4.3.5 and eslint-plugin-better-tailwindcss 4.11.0 compiled in a scratch project on 2026-12-06, and reviewed independently the same day. Saved message hold of 5 seconds, findings 1 to 11 of the review and the HLD agreed by Attila on 2026-12-06.</p>
+<h2>Overview</h2>
+<p>The agreed motion values become a new group, <code>motion</code>, in <code>packages/tokens/src/tokens.json</code>. The existing script turns that group into theme entries, the agent reference and the Storybook style guide, the same way it does for the other groups. Components get these classes and nothing else for motion:</p>
+<ul>
+<li><code>duration-fast</code>, <code>duration-base</code>, <code>duration-slow</code></li>
+<li><code>ease-enter</code>, <code>ease-leave</code></li>
+<li><code>animate-turn</code>, <code>animate-breathe</code></li>
+<li><code>stagger-0</code>, <code>stagger-1</code>, <code>stagger-2</code>, and so on</li>
+<li>a plain <code>transition</code> or <code>transition-colors</code>, which runs at fast with the enter curve by default</li>
+</ul>
+<p>Reduced motion is handled in the theme, not on each block.</p>
+<p>The two loops are the waiting signs that CDB-58 needs: the ring in Button and the breathing loading shapes. CDB-58's Setup sub-item waits on this item, so every block has motion from its first pull request.</p>
+<p>A test compile showed five things Tailwind does that shape this design:</p>
+<ol>
+<li><strong>Duration names.</strong> Duration classes read <code>--transition-duration-*</code>. A variable named <code>--duration-fast</code> makes no class.</li>
+<li><strong>Defaults wiped.</strong> Wiping the theme also removes <code>--default-transition-duration</code> and <code>--default-transition-timing-function</code>. So a plain <code>transition</code> runs in 0 seconds today, and the theme must set both.</li>
+<li><strong>Loops.</strong> <code>--animate-&lt;name&gt;</code> with its <code>@keyframes</code> inside <code>@theme static</code> survives the wipe.</li>
+<li><strong>No animation delay class.</strong> Tailwind's <code>delay-*</code> sets only <code>transition-delay</code>, and Tailwind has no class for an animation delay.</li>
+<li><strong>Lint gap.</strong> The lint check flags unknown names, but bare numbers pass, also behind a prefix: <code>duration-120</code>, <code>hover:duration-120</code> and <code>motion-reduce:delay-75</code>.</li>
+</ol>
+<h2>Parts that change</h2>
+<p>All in CarteDeBucate-Web.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>packages/tokens/src/tokens.json</code></td>
+<td>New group <code>motion</code> (shape below).</td>
+</tr>
+<tr>
+<td><code>packages/tokens/scripts/build-theme.ts</code></td>
+<td>Checks the group and names the first wrong key. Writes the entries in the mapping table, the two loops' keyframes, the reduced-motion block and the <code>stagger-*</code> utility. The utility goes after the <code>@theme</code> block, because <code>@utility</code> cannot sit inside it.</td>
+</tr>
+<tr>
+<td><code>packages/tokens/scripts/build-theme.test.ts</code></td>
+<td>Tests for the new group (see Sub-item).</td>
+</tr>
+<tr>
+<td><code>packages/tokens/theme.css</code>, <code>reference.md</code></td>
+<td>Generated again, and committed.</td>
+</tr>
+<tr>
+<td><code>packages/tokens/src/guide.ts</code></td>
+<td>Adds a use for each motion token. Adds <code>motion-safe:</code>, <code>motion-reduce:</code>, <code>entering:</code> and <code>exiting:</code> to the prefixes. Adds to the built-ins: <code>transition</code>, <code>transition-colors</code>, <code>transition-opacity</code>, <code>ease-linear</code>, <code>animate-none</code>, <code>opacity-0</code>. Adds bare durations and delays to the banned list, and adds the motion rules below.</td>
+</tr>
+<tr>
+<td><code>packages/tokens/src/index.ts</code></td>
+<td>Already exports the JSON, so <code>motion.hold.message</code> reaches JavaScript (the saved message timer) and the phone app.</td>
+</tr>
+<tr>
+<td>Storybook style guide</td>
+<td>New Motion section: each duration and easing as a moving square, plus the two loops.</td>
+</tr>
+<tr>
+<td><code>eslint.config.js</code>, <code>lint/rules.test.ts</code></td>
+<td>One more <code>no-restricted-classes</code> entry, which bans bare durations and delays (pattern below), with fixtures.</td>
+</tr>
+<tr>
+<td>CDB-58 HLD page (c559d12a)</td>
+<td>LoadingShapes rows use <code>stagger-0</code>, <code>stagger-1</code>, <code>stagger-2</code> instead of <code>delay-0</code>, <code>delay-120</code>, <code>delay-240</code>. Those <code>delay-*</code> classes delay no animation, and this item bans them.</td>
+</tr>
+</tbody>
+</table>
+<p>The lint pattern is <code>(^|:)!?(duration|delay)-\d</code>. It catches bare numbers with or without a prefix.</p>
+<h2>Data: the motion group</h2>
+<pre><code class="language-json">"motion": {
+  "duration": { "fast": 120, "base": 200, "slow": 320 },
+  "ease": {
+    "enter": "cubic-bezier(0.2, 0, 0, 1)",
+    "leave": "cubic-bezier(0.4, 0, 1, 1)"
+  },
+  "stagger": 120,
+  "hold": { "message": 5000 },
+  "loop": {
+    "turn": { "duration": 900 },
+    "breathe": { "duration": 1400, "opacity": 0.45 }
+  }
+}
+</code></pre>
+<p>The JSON holds only numbers and the two curves. The script holds the keyframes of the two loops: turn is one full rotation, linear; breathe goes to the given opacity and back, ease-in-out. A new loop, such as one of the custom loading animations, gets its own HLD. That HLD decides how its keyframes are stored.</p>
+<p>The script checks the following:</p>
+<ul>
+<li><strong>Times</strong> are milliseconds above 0.</li>
+<li><strong>Opacity</strong> is between 0 and 1.</li>
+<li><strong><code>ease</code> values</strong> are <code>cubic-bezier(...)</code>.</li>
+<li><strong><code>loop</code></strong> holds exactly <code>turn</code> and <code>breathe</code>.</li>
+</ul>
+<h2>Mapping: JSON to theme</h2>
+<table>
+<thead>
+<tr>
+<th>JSON key</th>
+<th>Written to <code>theme.css</code></th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>motion.duration.&lt;name&gt;</code></td>
+<td><code>--transition-duration-&lt;name&gt;: &lt;n&gt;ms</code></td>
+<td><code>duration-fast</code></td>
+</tr>
+<tr>
+<td><code>motion.ease.&lt;name&gt;</code></td>
+<td><code>--ease-&lt;name&gt;</code></td>
+<td><code>ease-enter</code></td>
+</tr>
+<tr>
+<td><code>motion.duration.fast</code>, <code>motion.ease.enter</code></td>
+<td><code>--default-transition-duration</code> and <code>--default-transition-timing-function</code></td>
+<td>a plain <code>transition</code> or <code>transition-colors</code></td>
+</tr>
+<tr>
+<td><code>motion.stagger</code></td>
+<td><code>--motion-stagger: 120ms</code>, and <code>@utility stagger-* { animation-delay: calc(--value(integer) * var(--motion-stagger)) }</code></td>
+<td><code>stagger-1</code></td>
+</tr>
+<tr>
+<td><code>motion.loop.turn</code>, <code>.breathe</code></td>
+<td><code>--animate-turn: turn 900ms linear infinite</code>, <code>--animate-breathe: breathe 1400ms ease-in-out infinite</code>, and their <code>@keyframes</code> inside <code>@theme</code></td>
+<td><code>animate-turn</code></td>
+</tr>
+<tr>
+<td><code>motion.hold.&lt;name&gt;</code></td>
+<td>nothing (JavaScript only)</td>
+<td>none</td>
+</tr>
+<tr>
+<td>reduced motion</td>
+<td>after the theme: <code>@media (prefers-reduced-motion: reduce) { :root { base, slow and the default duration = fast; --animate-turn and --animate-breathe = none } }</code></td>
+<td>none needed</td>
+</tr>
+</tbody>
+</table>
+<p>The default is fast because most transitions are state changes such as hover, press and focus. Appearing sets <code>duration-base</code> itself. <code>ease-linear</code> survives the wipe and stays allowed for timers and step progress.</p>
+<h2>Rules for using motion</h2>
+<p>These rules go into <code>guide.ts</code>, so the reference and the style guide both show them.</p>
+<ul>
+<li><strong>State changes</strong> (hover, press, focus, selected): a plain <code>transition-colors</code> or <code>transition</code>, which runs at fast.</li>
+<li><strong>Appearing:</strong> fade in while moving 8 px; a dialog moves 16 px. React Aria popovers, dialogs and messages run their own enter and exit, so blocks use the plugin's prefixes, for example <code>entering:opacity-0 motion-safe:entering:translate-y-2 duration-base ease-enter</code>. Movement always sits behind <code>motion-safe:</code>.</li>
+<li><strong>Leaving:</strong> use <code>exiting:ease-leave</code> and the next shorter duration, about two thirds of the entering time. Slow leaves at base, and base leaves at fast.</li>
+<li><strong>Timer and step progress:</strong> <code>ease-linear</code>.</li>
+<li><strong>Loops:</strong> only waiting signs, and only while the app is working. Rows of breathing shapes are 120 ms apart. A block that loops over rows keeps a literal class list (<code>['stagger-0', 'stagger-1', 'stagger-2']</code>), because a class built as <code>`stagger-${i}`</code> produces no CSS and the lint cannot see it.</li>
+<li><strong>Reduced motion:</strong> all movement is dropped and only a 120 ms fade remains. <code>motion-safe:</code> keeps movement out, and the theme shortens every duration to fast and stops the loops. Blocks add nothing else.</li>
+<li><strong>Saved message:</strong> stays for <code>motion.hold.message</code>, which is 5 seconds (React Aria's guidance is at least 5).</li>
+</ul>
+<h2>Security</h2>
+<p>No data, sign-in or secrets are involved.</p>
+<h2>Alternatives rejected</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Why not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variables named <code>--duration-*</code></td>
+<td>Tailwind makes no class from them (checked in the test compile).</td>
+</tr>
+<tr>
+<td><code>delay-*</code> for the row stagger</td>
+<td>It delays only transitions, never animations.</td>
+</tr>
+<tr>
+<td><code>[animation-delay:120ms]</code> or an inline <code>style</code> per row</td>
+<td>Bracket values are banned, and timing in a <code>style</code> attribute escapes the lint.</td>
+</tr>
+<tr>
+<td><code>animate-breathe-1</code>, <code>-2</code>, <code>-3</code>, one loop per row</td>
+<td>Copies the loop once for every row.</td>
+</tr>
+<tr>
+<td><code>motion-reduce:translate-y-0</code> on each block</td>
+<td>Does not win against the <code>entering:</code> rule, so the movement still runs (checked in Chromium).</td>
+</tr>
+<tr>
+<td>A global reset (<code>* { animation: none !important }</code>)</td>
+<td>Would also remove the 120 ms fade the design keeps. The theme sets the variables instead.</td>
+</tr>
+<tr>
+<td>Generic keyframes in the JSON</td>
+<td>Nothing uses them yet. Two fixed loops do not need a keyframe format, and the custom loading animations are still undecided multi-layer scenes.</td>
+</tr>
+<tr>
+<td>Default duration base</td>
+<td>Most transitions are state changes at fast.</td>
+</tr>
+</tbody>
+</table>
+<h2>Risks and open points</h2>
+<ul>
+<li><strong>Custom loading animations.</strong> These are still being designed. Each one gets its own HLD, which decides how it is stored.</li>
+</ul>
+<h2>Sub-item</h2>
+<p>One pull request.</p>
+<p><strong>UI: Motion tokens in the theme.</strong> Covers everything in Parts that change, except the CDB-58 page fix, which the CDB-58 thread makes.</p>
+<p>Tests on the script, using a sample JSON with a motion group:</p>
+<ul>
+<li>the variables, both defaults, both loops with their keyframes, the reduced-motion block and the <code>stagger-*</code> utility appear in <code>theme.css</code>;</li>
+<li>the script stops and names the key for each of these:<ul>
+<li>a negative time;</li>
+<li>an opacity of 2;</li>
+<li>an <code>ease</code> that is not <code>cubic-bezier(...)</code>;</li>
+<li>an unknown loop name.</li>
+</ul>
+</li>
+</ul>
+<p>Lint fixtures that must fail: <code>duration-120</code>, <code>delay-120</code>, <code>hover:duration-120</code>, <code>motion-reduce:delay-75</code>, <code>duration-[120ms]</code>, <code>ease-in-out</code>, <code>animate-spin</code>, <code>animate-pulse</code>.</p>
+<p>Lint fixtures that must pass: <code>transition-colors</code>, <code>transition-opacity duration-base ease-enter</code>, <code>animate-turn</code>, <code>animate-breathe stagger-2</code>, <code>ease-linear</code>, <code>entering:opacity-0 motion-safe:entering:translate-y-2</code>, <code>exiting:duration-fast exiting:ease-leave</code>, <code>stagger-0</code>.</p>
+<p><strong>Done when:</strong></p>
+<ul>
+<li>the style guide shows the Motion section;</li>
+<li>with reduced motion on in the browser, the loops stand still and nothing moves;</li>
+<li><code>npm run check</code> passes.</li>
+</ul>
+<h2>Value table</h2>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Class</th>
+<th>Value</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>duration.fast</code></td>
+<td><code>duration-fast</code></td>
+<td>120 ms</td>
+<td>Default; state changes; leaving after base; the reduced-motion fade</td>
+</tr>
+<tr>
+<td><code>duration.base</code></td>
+<td><code>duration-base</code></td>
+<td>200 ms</td>
+<td>Appearing</td>
+</tr>
+<tr>
+<td><code>duration.slow</code></td>
+<td><code>duration-slow</code></td>
+<td>320 ms</td>
+<td>Larger moves such as a dialog</td>
+</tr>
+<tr>
+<td><code>ease.enter</code></td>
+<td><code>ease-enter</code></td>
+<td>cubic-bezier(0.2, 0, 0, 1)</td>
+<td>Appearing and moving; default</td>
+</tr>
+<tr>
+<td><code>ease.leave</code></td>
+<td><code>ease-leave</code></td>
+<td>cubic-bezier(0.4, 0, 1, 1)</td>
+<td>Leaving</td>
+</tr>
+<tr>
+<td><code>stagger</code></td>
+<td><code>stagger-&lt;n&gt;</code></td>
+<td>120 ms × n (animation delay)</td>
+<td>Rows of loading shapes</td>
+</tr>
+<tr>
+<td><code>loop.turn</code></td>
+<td><code>animate-turn</code></td>
+<td>one full turn per 0.9 s, linear</td>
+<td>Waiting ring in Button</td>
+</tr>
+<tr>
+<td><code>loop.breathe</code></td>
+<td><code>animate-breathe</code></td>
+<td>opacity 100% to 45% and back, 1.4 s, ease-in-out</td>
+<td>Loading shapes</td>
+</tr>
+<tr>
+<td><code>hold.message</code></td>
+<td>none (JavaScript)</td>
+<td>5000 ms</td>
+<td>How long the saved message stays</td>
+</tr>
+</tbody>
+</table>
