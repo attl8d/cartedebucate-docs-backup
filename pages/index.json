@@ -2,7 +2,7 @@
   {
     "id": "96a5b764-1aa4-4f94-9516-d49d33a93d17",
     "name": "Architecture",
-    "updated_at": "2026-12-05T15:54:44.328731+02:00",
+    "updated_at": "2026-12-08T09:22:58.814675+02:00",
     "created_at": "2026-11-27T22:02:49.380299+02:00",
     "access": 0,
     "archived_at": null,
@@ -52,7 +52,7 @@
   {
     "id": "bd47ca63-5667-49ed-a571-4181cd43f110",
     "name": "Design: foundations and components (M · Contur)",
-    "updated_at": "2026-12-06T16:13:09.435904+02:00",
+    "updated_at": "2026-12-08T09:23:05.760709+02:00",
     "created_at": "2026-12-05T19:32:48.169814+02:00",
     "access": 0,
     "archived_at": null,
@@ -72,7 +72,7 @@
   {
     "id": "abdb14b3-d4ac-4b43-baa6-fe88f6360541",
     "name": "How to: test and deploy",
-    "updated_at": "2026-12-01T19:54:06.789462+02:00",
+    "updated_at": "2026-12-08T09:23:05.784078+02:00",
     "created_at": "2026-11-28T10:22:40.541586+02:00",
     "access": 0,
     "archived_at": null,
@@ -128,6 +128,16 @@
     "archived_at": null,
     "is_locked": false,
     "file": "[DTD] 2026-11-29 Web Web repo setup CDB-11--99d9b3cd.html"
+  },
+  {
+    "id": "921fde60-61d8-4a1f-a219-5d143ca09085",
+    "name": "[DTD] 2026-12-07 Account: Delete account from Settings (CDB-17)",
+    "updated_at": "2026-12-08T09:39:39.807459+02:00",
+    "created_at": "2026-12-07T14:32:55.066655+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[DTD] 2026-12-07 Account Delete account from Settings CDB-17--921fde60.html"
   },
   {
     "id": "6d0c7105-a367-4e90-a304-01c52326b0bc",
@@ -502,7 +512,7 @@
   {
     "id": "c559d12a-34f9-4862-8560-7085891c3e5d",
     "name": "[HLD] 2026-12-05 Web UI: Components (CDB-58)",
-    "updated_at": "2026-12-06T16:32:02.957992+02:00",
+    "updated_at": "2026-12-08T09:22:52.248907+02:00",
     "created_at": "2026-12-05T19:38:09.056542+02:00",
     "access": 0,
     "archived_at": null,
@@ -532,7 +542,7 @@
   {
     "id": "a217e660-a831-42f1-917c-ee9140ef365f",
     "name": "[HLD] 2026-12-07 Account: Delete account from Settings (CDB-17)",
-    "updated_at": "2026-12-07T11:25:21.260100+02:00",
+    "updated_at": "2026-12-08T09:39:40.976325+02:00",
     "created_at": "2026-12-07T11:15:46.798608+02:00",
     "access": 0,
     "archived_at": null,
@@ -552,11 +562,21 @@
   {
     "id": "cdf52110-f811-4337-b02b-4c44cadda4ef",
     "name": "[PRD] 2026-12-05 Account: Delete account from Settings (CDB-17)",
-    "updated_at": "2026-12-07T11:15:35.575429+02:00",
+    "updated_at": "2026-12-08T12:12:10.981264+02:00",
     "created_at": "2026-12-05T14:21:11.192447+02:00",
     "access": 0,
     "archived_at": null,
     "is_locked": false,
     "file": "[PRD] 2026-12-05 Account Delete account from Settings CDB-17--cdf52110.html"
+  },
+  {
+    "id": "87285a4a-ae79-44b8-abec-30482dddadc6",
+    "name": "[PRD] 2026-12-08 Account: Delete account from Settings with local recovery (CDB-17)",
+    "updated_at": "2026-12-08T12:12:46.730820+02:00",
+    "created_at": "2026-12-08T12:04:40.747526+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[PRD] 2026-12-08 Account Delete account from Settings with local recovery CDB-17--87285a4a.html"
   }
 ]
