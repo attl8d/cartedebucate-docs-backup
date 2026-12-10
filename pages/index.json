@@ -2,7 +2,7 @@
   {
     "id": "96a5b764-1aa4-4f94-9516-d49d33a93d17",
     "name": "Architecture",
-    "updated_at": "2026-12-08T09:22:58.814675+02:00",
+    "updated_at": "2026-12-10T16:57:18.597959+02:00",
     "created_at": "2026-11-27T22:02:49.380299+02:00",
     "access": 0,
     "archived_at": null,
@@ -72,7 +72,7 @@
   {
     "id": "abdb14b3-d4ac-4b43-baa6-fe88f6360541",
     "name": "How to: test and deploy",
-    "updated_at": "2026-12-09T12:56:54.251690+02:00",
+    "updated_at": "2026-12-10T16:57:28.624367+02:00",
     "created_at": "2026-11-28T10:22:40.541586+02:00",
     "access": 0,
     "archived_at": null,
@@ -82,7 +82,7 @@
   {
     "id": "cd66405b-4c13-429f-9341-45bfaa85eca4",
     "name": "Roadmap: Web UI",
-    "updated_at": "2026-12-06T16:29:21.633604+02:00",
+    "updated_at": "2026-12-10T13:58:05.122577+02:00",
     "created_at": "2026-11-28T18:51:56.059933+02:00",
     "access": 0,
     "archived_at": null,
@@ -132,7 +132,7 @@
   {
     "id": "921fde60-61d8-4a1f-a219-5d143ca09085",
     "name": "[DTD] 2026-12-07 Account: Delete account from Settings (CDB-17)",
-    "updated_at": "2026-12-08T09:39:39.807459+02:00",
+    "updated_at": "2026-12-10T13:52:43.975194+02:00",
     "created_at": "2026-12-07T14:32:55.066655+02:00",
     "access": 0,
     "archived_at": null,
@@ -142,7 +142,7 @@
   {
     "id": "ec42d275-2bf4-4da3-a2f0-96644b5f7131",
     "name": "[DTD] 2026-12-08 Account: Delete account from Settings with local recovery (CDB-17)",
-    "updated_at": "2026-12-09T12:56:31.363334+02:00",
+    "updated_at": "2026-12-10T15:00:16.103535+02:00",
     "created_at": "2026-12-08T15:03:04.688838+02:00",
     "access": 0,
     "archived_at": null,
@@ -552,7 +552,7 @@
   {
     "id": "a217e660-a831-42f1-917c-ee9140ef365f",
     "name": "[HLD] 2026-12-07 Account: Delete account from Settings (CDB-17)",
-    "updated_at": "2026-12-08T09:39:40.976325+02:00",
+    "updated_at": "2026-12-10T13:52:49.381505+02:00",
     "created_at": "2026-12-07T11:15:46.798608+02:00",
     "access": 0,
     "archived_at": null,
@@ -562,7 +562,7 @@
   {
     "id": "998fcc37-ed82-4cbf-a3f5-5142b8fe34ae",
     "name": "[HLD] 2026-12-08 Account: Delete account from Settings with local recovery (CDB-17)",
-    "updated_at": "2026-12-09T12:39:05.811081+02:00",
+    "updated_at": "2026-12-10T13:52:33.129037+02:00",
     "created_at": "2026-12-08T14:05:49.818843+02:00",
     "access": 0,
     "archived_at": null,
@@ -582,7 +582,7 @@
   {
     "id": "cdf52110-f811-4337-b02b-4c44cadda4ef",
     "name": "[PRD] 2026-12-05 Account: Delete account from Settings (CDB-17)",
-    "updated_at": "2026-12-09T12:26:24.393162+02:00",
+    "updated_at": "2026-12-10T13:52:52.872109+02:00",
     "created_at": "2026-12-05T14:21:11.192447+02:00",
     "access": 0,
     "archived_at": null,
@@ -592,11 +592,31 @@
   {
     "id": "87285a4a-ae79-44b8-abec-30482dddadc6",
     "name": "[PRD] 2026-12-08 Account: Delete account from Settings with local recovery (CDB-17)",
-    "updated_at": "2026-12-08T12:12:46.730820+02:00",
+    "updated_at": "2026-12-10T13:52:08.032680+02:00",
     "created_at": "2026-12-08T12:04:40.747526+02:00",
     "access": 0,
     "archived_at": null,
     "is_locked": false,
     "file": "[PRD] 2026-12-08 Account Delete account from Settings with local recovery CDB-17--87285a4a.html"
+  },
+  {
+    "id": "2d30cc3a-82cd-4461-8867-d353350a6f99",
+    "name": "[REVIEW] 2026-12-10 Architecture: Extensibility review, part 1 of 2 (findings)",
+    "updated_at": "2026-12-10T14:37:58.539047+02:00",
+    "created_at": "2026-12-10T14:37:38.055067+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[REVIEW] 2026-12-10 Architecture Extensibility review part 1 of 2 findings--2d30cc3a.html"
+  },
+  {
+    "id": "29c9d8c7-a517-4e1c-bb83-a46385ce15a0",
+    "name": "[REVIEW] 2026-12-10 Architecture: Extensibility review, part 2 of 2 (recommendations)",
+    "updated_at": "2026-12-10T15:10:02.102084+02:00",
+    "created_at": "2026-12-10T14:37:41.337172+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[REVIEW] 2026-12-10 Architecture Extensibility review part 2 of 2 recommendation--29c9d8c7.html"
   }
 ]
