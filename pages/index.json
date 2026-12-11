@@ -2,7 +2,7 @@
   {
     "id": "96a5b764-1aa4-4f94-9516-d49d33a93d17",
     "name": "Architecture",
-    "updated_at": "2026-12-10T16:57:18.597959+02:00",
+    "updated_at": "2026-12-11T15:41:14.599432+02:00",
     "created_at": "2026-11-27T22:02:49.380299+02:00",
     "access": 0,
     "archived_at": null,
@@ -52,7 +52,7 @@
   {
     "id": "bd47ca63-5667-49ed-a571-4181cd43f110",
     "name": "Design: foundations and components (M · Contur)",
-    "updated_at": "2026-12-08T09:23:05.760709+02:00",
+    "updated_at": "2026-12-11T09:40:40.063050+02:00",
     "created_at": "2026-12-05T19:32:48.169814+02:00",
     "access": 0,
     "archived_at": null,
@@ -82,7 +82,7 @@
   {
     "id": "cd66405b-4c13-429f-9341-45bfaa85eca4",
     "name": "Roadmap: Web UI",
-    "updated_at": "2026-12-10T13:58:05.122577+02:00",
+    "updated_at": "2026-12-11T18:17:30.695869+02:00",
     "created_at": "2026-11-28T18:51:56.059933+02:00",
     "access": 0,
     "archived_at": null,
@@ -472,7 +472,7 @@
   {
     "id": "b74ef7d2-fc32-4924-9e41-267cf2505a07",
     "name": "[HLD] 2026-11-26 Accounts: Change password (plan 29, CDB-16)",
-    "updated_at": "2026-12-05T14:22:55.875911+02:00",
+    "updated_at": "2026-12-11T09:31:17.647827+02:00",
     "created_at": "2026-12-04T12:25:30.593597+02:00",
     "access": 0,
     "archived_at": null,
@@ -582,7 +582,7 @@
   {
     "id": "cdf52110-f811-4337-b02b-4c44cadda4ef",
     "name": "[PRD] 2026-12-05 Account: Delete account from Settings (CDB-17)",
-    "updated_at": "2026-12-10T13:52:52.872109+02:00",
+    "updated_at": "2026-12-11T10:18:58.644980+02:00",
     "created_at": "2026-12-05T14:21:11.192447+02:00",
     "access": 0,
     "archived_at": null,
@@ -612,7 +612,7 @@
   {
     "id": "29c9d8c7-a517-4e1c-bb83-a46385ce15a0",
     "name": "[REVIEW] 2026-12-10 Architecture: Extensibility review, part 2 of 2 (recommendations)",
-    "updated_at": "2026-12-10T15:10:02.102084+02:00",
+    "updated_at": "2026-12-11T11:09:30.749905+02:00",
     "created_at": "2026-12-10T14:37:41.337172+02:00",
     "access": 0,
     "archived_at": null,
