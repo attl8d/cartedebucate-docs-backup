@@ -2,7 +2,7 @@
   {
     "id": "96a5b764-1aa4-4f94-9516-d49d33a93d17",
     "name": "Architecture",
-    "updated_at": "2026-12-11T15:41:14.599432+02:00",
+    "updated_at": "2026-12-14T15:54:58.037026+02:00",
     "created_at": "2026-11-27T22:02:49.380299+02:00",
     "access": 0,
     "archived_at": null,
@@ -12,12 +12,22 @@
   {
     "id": "005efa3a-b738-4d9d-96de-bf9698fac86c",
     "name": "Architecture: Frontend",
-    "updated_at": "2026-12-06T18:22:19.846687+02:00",
+    "updated_at": "2026-12-14T10:20:37.107460+02:00",
     "created_at": "2026-11-28T18:53:23.826364+02:00",
     "access": 0,
     "archived_at": null,
     "is_locked": false,
     "file": "Architecture Frontend--005efa3a.html"
+  },
+  {
+    "id": "7e5139af-778f-42ee-a945-feeaf6b12736",
+    "name": "Contracts",
+    "updated_at": "2026-12-14T17:33:17.622985+02:00",
+    "created_at": "2026-12-14T15:39:40.664066+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "Contracts--7e5139af.html"
   },
   {
     "id": "9005759a-9e5b-4dcb-9978-542dd177163c",
@@ -102,7 +112,7 @@
   {
     "id": "cd66405b-4c13-429f-9341-45bfaa85eca4",
     "name": "Roadmap: Web UI",
-    "updated_at": "2026-12-13T16:01:10.137507+02:00",
+    "updated_at": "2026-12-14T14:21:15.373497+02:00",
     "created_at": "2026-11-28T18:51:56.059933+02:00",
     "access": 0,
     "archived_at": null,
@@ -168,6 +178,16 @@
     "archived_at": null,
     "is_locked": false,
     "file": "[DTD] 2026-12-08 Account Delete account from Settings with local recovery CDB-17--ec42d275.html"
+  },
+  {
+    "id": "599aee97-3736-438c-8933-fca1d5b1aaa9",
+    "name": "[DTD] 2026-12-14 Translations: Serve translations from the backend (CDB-13)",
+    "updated_at": "2026-12-14T15:00:31.031702+02:00",
+    "created_at": "2026-12-14T14:25:59.546745+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[DTD] 2026-12-14 Translations Serve translations from the backend CDB-13--599aee97.html"
   },
   {
     "id": "6d0c7105-a367-4e90-a304-01c52326b0bc",
@@ -590,6 +610,16 @@
     "file": "[HLD] 2026-12-08 Account Delete account from Settings with local recovery CDB-17--998fcc37.html"
   },
   {
+    "id": "cb0975a9-c006-4b63-8421-609d7dcfcdc7",
+    "name": "[HLD] 2026-12-14 Translations: Serve translations from the backend (CDB-13)",
+    "updated_at": "2026-12-14T14:36:05.564696+02:00",
+    "created_at": "2026-12-14T11:58:30.620646+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-12-14 Translations Serve translations from the backend CDB-13--cb0975a9.html"
+  },
+  {
     "id": "34398fb5-cf6f-4f00-b1f7-ac3ec8dfa239",
     "name": "[PRD] 2026-11-27 Accounts: Forgot password (CDB-49)",
     "updated_at": "2026-12-04T11:47:01.940860+02:00",
@@ -602,7 +632,7 @@
   {
     "id": "cdf52110-f811-4337-b02b-4c44cadda4ef",
     "name": "[PRD] 2026-12-05 Account: Delete account from Settings (CDB-17)",
-    "updated_at": "2026-12-11T10:18:58.644980+02:00",
+    "updated_at": "2026-12-14T15:54:47.376689+02:00",
     "created_at": "2026-12-05T14:21:11.192447+02:00",
     "access": 0,
     "archived_at": null,
