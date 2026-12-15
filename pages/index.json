@@ -2,7 +2,7 @@
   {
     "id": "96a5b764-1aa4-4f94-9516-d49d33a93d17",
     "name": "Architecture",
-    "updated_at": "2026-12-14T15:54:58.037026+02:00",
+    "updated_at": "2026-12-14T21:01:51.544219+02:00",
     "created_at": "2026-11-27T22:02:49.380299+02:00",
     "access": 0,
     "archived_at": null,
@@ -22,12 +22,32 @@
   {
     "id": "7e5139af-778f-42ee-a945-feeaf6b12736",
     "name": "Contracts",
-    "updated_at": "2026-12-14T17:33:17.622985+02:00",
+    "updated_at": "2026-12-15T22:00:13.322656+02:00",
     "created_at": "2026-12-14T15:39:40.664066+02:00",
     "access": 0,
     "archived_at": null,
     "is_locked": false,
     "file": "Contracts--7e5139af.html"
+  },
+  {
+    "id": "a291e3d6-a8ba-4d52-839a-e5395612e407",
+    "name": "Design: app frame and recipe list (screens round 1)",
+    "updated_at": "2026-12-14T19:14:16.765002+02:00",
+    "created_at": "2026-12-14T18:54:04.314087+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "Design app frame and recipe list screens round 1--a291e3d6.html"
+  },
+  {
+    "id": "d6b2d1bd-68c0-482b-87da-a33b38216255",
+    "name": "Design: app frame and recipe list, markup (reference)",
+    "updated_at": "2026-12-14T19:14:20.194144+02:00",
+    "created_at": "2026-12-14T18:54:05.351771+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "Design app frame and recipe list markup reference--d6b2d1bd.html"
   },
   {
     "id": "9005759a-9e5b-4dcb-9978-542dd177163c",
@@ -72,7 +92,7 @@
   {
     "id": "bd47ca63-5667-49ed-a571-4181cd43f110",
     "name": "Design: foundations and components (M · Contur)",
-    "updated_at": "2026-12-11T20:28:27.091202+02:00",
+    "updated_at": "2026-12-14T18:57:47.591888+02:00",
     "created_at": "2026-12-05T19:32:48.169814+02:00",
     "access": 0,
     "archived_at": null,
@@ -82,7 +102,7 @@
   {
     "id": "b3561d48-cbd6-4e10-9c4d-fbf701a8ca13",
     "name": "Design: screens of the web app (list and decisions)",
-    "updated_at": "2026-12-12T07:36:33.334192+02:00",
+    "updated_at": "2026-12-14T18:57:18.276989+02:00",
     "created_at": "2026-12-12T07:36:33.334177+02:00",
     "access": 0,
     "archived_at": null,
@@ -92,7 +112,7 @@
   {
     "id": "d7e1ed0b-aa91-4473-8c61-d13f8b875b16",
     "name": "How to: release the extension",
-    "updated_at": "2026-12-05T15:55:46.244938+02:00",
+    "updated_at": "2026-12-14T21:02:08.785031+02:00",
     "created_at": "2026-11-28T10:22:41.459182+02:00",
     "access": 0,
     "archived_at": null,
@@ -102,7 +122,7 @@
   {
     "id": "abdb14b3-d4ac-4b43-baa6-fe88f6360541",
     "name": "How to: test and deploy",
-    "updated_at": "2026-12-10T16:57:28.624367+02:00",
+    "updated_at": "2026-12-14T21:02:05.993563+02:00",
     "created_at": "2026-11-28T10:22:40.541586+02:00",
     "access": 0,
     "archived_at": null,
