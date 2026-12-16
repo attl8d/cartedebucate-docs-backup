@@ -12,7 +12,7 @@
   {
     "id": "005efa3a-b738-4d9d-96de-bf9698fac86c",
     "name": "Architecture: Frontend",
-    "updated_at": "2026-12-14T10:20:37.107460+02:00",
+    "updated_at": "2026-12-16T12:01:09.929937+02:00",
     "created_at": "2026-11-28T18:53:23.826364+02:00",
     "access": 0,
     "archived_at": null,
@@ -22,7 +22,7 @@
   {
     "id": "7e5139af-778f-42ee-a945-feeaf6b12736",
     "name": "Contracts",
-    "updated_at": "2026-12-15T22:00:13.322656+02:00",
+    "updated_at": "2026-12-16T13:10:52.833523+02:00",
     "created_at": "2026-12-14T15:39:40.664066+02:00",
     "access": 0,
     "archived_at": null,
@@ -102,12 +102,32 @@
   {
     "id": "b3561d48-cbd6-4e10-9c4d-fbf701a8ca13",
     "name": "Design: screens of the web app (list and decisions)",
-    "updated_at": "2026-12-14T18:57:18.276989+02:00",
+    "updated_at": "2026-12-16T13:04:29.279071+02:00",
     "created_at": "2026-12-12T07:36:33.334177+02:00",
     "access": 0,
     "archived_at": null,
     "is_locked": false,
     "file": "Design screens of the web app list and decisions--b3561d48.html"
+  },
+  {
+    "id": "c1d76a03-8960-43de-b087-9ad883635865",
+    "name": "Design: sign-in screens and notice pages (screens round 2)",
+    "updated_at": "2026-12-16T13:05:28.392130+02:00",
+    "created_at": "2026-12-16T13:01:35.346058+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "Design sign-in screens and notice pages screens round 2--c1d76a03.html"
+  },
+  {
+    "id": "658aafc5-eb15-4186-838d-b78d6efe290f",
+    "name": "Design: sign-in screens and notice pages, markup (reference)",
+    "updated_at": "2026-12-16T13:05:30.311236+02:00",
+    "created_at": "2026-12-16T13:01:37.940169+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "Design sign-in screens and notice pages markup reference--658aafc5.html"
   },
   {
     "id": "d7e1ed0b-aa91-4473-8c61-d13f8b875b16",
