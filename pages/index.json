@@ -22,7 +22,7 @@
   {
     "id": "7e5139af-778f-42ee-a945-feeaf6b12736",
     "name": "Contracts",
-    "updated_at": "2026-12-16T13:10:52.833523+02:00",
+    "updated_at": "2026-12-17T08:59:46.999907+02:00",
     "created_at": "2026-12-14T15:39:40.664066+02:00",
     "access": 0,
     "archived_at": null,
@@ -102,7 +102,7 @@
   {
     "id": "b3561d48-cbd6-4e10-9c4d-fbf701a8ca13",
     "name": "Design: screens of the web app (list and decisions)",
-    "updated_at": "2026-12-16T13:04:29.279071+02:00",
+    "updated_at": "2026-12-16T14:53:53.131990+02:00",
     "created_at": "2026-12-12T07:36:33.334177+02:00",
     "access": 0,
     "archived_at": null,
@@ -112,7 +112,7 @@
   {
     "id": "c1d76a03-8960-43de-b087-9ad883635865",
     "name": "Design: sign-in screens and notice pages (screens round 2)",
-    "updated_at": "2026-12-16T13:05:28.392130+02:00",
+    "updated_at": "2026-12-16T14:53:07.161989+02:00",
     "created_at": "2026-12-16T13:01:35.346058+02:00",
     "access": 0,
     "archived_at": null,
@@ -122,7 +122,7 @@
   {
     "id": "658aafc5-eb15-4186-838d-b78d6efe290f",
     "name": "Design: sign-in screens and notice pages, markup (reference)",
-    "updated_at": "2026-12-16T13:05:30.311236+02:00",
+    "updated_at": "2026-12-16T14:44:30.846305+02:00",
     "created_at": "2026-12-16T13:01:37.940169+02:00",
     "access": 0,
     "archived_at": null,
@@ -228,6 +228,16 @@
     "archived_at": null,
     "is_locked": false,
     "file": "[DTD] 2026-12-14 Translations Serve translations from the backend CDB-13--599aee97.html"
+  },
+  {
+    "id": "02f0536a-1316-4682-b33e-5d8712955e40",
+    "name": "[DTD] 2026-12-16 Recipes: Recipe list and search (CDB-61)",
+    "updated_at": "2026-12-16T18:13:23.135503+02:00",
+    "created_at": "2026-12-16T18:11:24.792734+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[DTD] 2026-12-16 Recipes Recipe list and search CDB-61--02f0536a.html"
   },
   {
     "id": "6d0c7105-a367-4e90-a304-01c52326b0bc",
@@ -660,6 +670,16 @@
     "file": "[HLD] 2026-12-14 Translations Serve translations from the backend CDB-13--cb0975a9.html"
   },
   {
+    "id": "03c06cab-12e0-442b-8ba8-1a6b7bd43a9a",
+    "name": "[HLD] 2026-12-16 Recipes: Recipe list and search (CDB-61)",
+    "updated_at": "2026-12-16T17:58:52.882730+02:00",
+    "created_at": "2026-12-16T17:54:41.927676+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[HLD] 2026-12-16 Recipes Recipe list and search CDB-61--03c06cab.html"
+  },
+  {
     "id": "34398fb5-cf6f-4f00-b1f7-ac3ec8dfa239",
     "name": "[PRD] 2026-11-27 Accounts: Forgot password (CDB-49)",
     "updated_at": "2026-12-04T11:47:01.940860+02:00",
@@ -688,6 +708,26 @@
     "archived_at": null,
     "is_locked": false,
     "file": "[PRD] 2026-12-08 Account Delete account from Settings with local recovery CDB-17--87285a4a.html"
+  },
+  {
+    "id": "0c0e3521-2a5a-42a5-a06b-a468d8b41383",
+    "name": "[PRD] 2026-12-16 Accounts: App frame and sign-in (CDB-60)",
+    "updated_at": "2026-12-16T15:12:08.110177+02:00",
+    "created_at": "2026-12-16T15:12:08.110163+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[PRD] 2026-12-16 Accounts App frame and sign-in CDB-60--0c0e3521.html"
+  },
+  {
+    "id": "06c1772e-d269-4708-ad92-cc1da2ddf01c",
+    "name": "[PRD] 2026-12-16 Recipes: Recipe list and search (CDB-61)",
+    "updated_at": "2026-12-16T16:40:01.114792+02:00",
+    "created_at": "2026-12-16T16:37:57.125540+02:00",
+    "access": 0,
+    "archived_at": null,
+    "is_locked": false,
+    "file": "[PRD] 2026-12-16 Recipes Recipe list and search CDB-61--06c1772e.html"
   },
   {
     "id": "2d30cc3a-82cd-4461-8867-d353350a6f99",
