@@ -1,0 +1,178 @@
+<p><strong>Status: Ready</strong> (agent, after the adversarial review, 2026-12-18). Work item: <a href="https://app.plane.so/cartedebucate/browse/CDB-104/" rel="noopener noreferrer">CDB-104: UI: End-to-end tests and proof</a>. No PRD (technical work). HLD: <a href="https://app.plane.so/cartedebucate/projects/79a91058-4927-469c-a296-cf8b04f74799/pages/f706e24e-19db-47d7-865a-fc82ddef69cc" rel="noopener noreferrer">[HLD] 2026-12-18 Web: End-to-end tests and proof (CDB-104)</a> (Ready). Checked against <code>origin/main</code> at backend <code>dca730e</code> and web <code>eb9a9f1</code>. Tried in a cloud session on 2026-12-18: the backend starts in an <code>E2E</code> environment with only the settings below and answers <code>/api/translations/en</code> after 16 seconds; Vite with <code>CDB_API_TARGET</code> forwards to it.</p>
+<h2>1. What this epic promises</h2>
+<p>Technical work has no acceptance criteria, so the proof of this epic uses these numbered promises. Each later HLD of technical work numbers its promises the same way.</p>
+<ul>
+<li><strong>P-1</strong> <code>npm run e2e</code> starts the backend and the web app on free ports, runs the tests in English and Romanian at phone and desktop sizes, and stops both, leaving no process behind; the run's database lives in <code>e2e/results/run/</code> and is replaced by the next run.</li>
+<li><strong>P-2</strong> The backend loads <code>e2e/test-data.json</code> only in the <code>E2E</code> environment: users who can sign in, each with their recipes. Anywhere else a test data path stops the start.</li>
+<li><strong>P-3</strong> The proof script turns a run into the proof table: one row per criterion, works, does not work, flaky or proved by hand, with a picture and an animated clip per language, uploaded to Plane, and the line on older tests.</li>
+<li><strong>P-4</strong> <code>cdb-autopilot</code> runs the suite after each task merges into the epic's branch and before the final pull request, in its own backend worktree.</li>
+<li><strong>P-5</strong> PRDs number their criteria AC-n and HLDs of technical work number their promises P-n, and a criterion no browser can reach is marked proved by hand.</li>
+</ul>
+<h2>2. Constants</h2>
+<table><tbody>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td>Environment name</td><td><code>E2E</code></td></tr>
+<tr><td>Test data setting</td><td><code>TestData:Path</code> (environment variable <code>TestData__Path</code>), an absolute path</td></tr>
+<tr><td>Backend location</td><td><code>CDB_BACKEND_DIR</code>, else <code>../cartedebucate</code> next to the web repository root</td></tr>
+<tr><td>Ports</td><td>Four free ports picked by the operating system (port 0) in the Playwright configuration: backend http, backend https, web, fixture server</td></tr>
+<tr><td>Run folder</td><td><code>e2e/results/run/</code>: the run's database and photos. Deleted and made again at the start of each run, not at the end, because Playwright runs global teardown before it stops the servers (checked in 1.65.2)</td></tr>
+<tr><td>Sign-in limits in E2E</td><td>1,000 tries per address for each policy of <code>AuthenticationRateLimitPolicies</code>, because every test comes from the same address. The real limits stay proved by the backend's own tests</td></tr>
+<tr><td>Playwright package</td><td><code>@playwright/test</code> 1.65.2, the same version as <code>playwright</code> in <code>package.json</code></td></tr>
+<tr><td>Projects</td><td><code>desktop-en</code>, <code>desktop-ro</code> (<code>devices['Desktop Chrome']</code>), <code>phone-en</code>, <code>phone-ro</code> (<code>devices['Pixel 7']</code>); locale <code>en-US</code> or <code>ro-RO</code>; time zone <code>Europe/Bucharest</code>; reduced motion on</td></tr>
+<tr><td>Timeouts</td><td>Backend start 240 s (the first <code>dotnet run</code> builds), web start 60 s, one test 30 s</td></tr>
+<tr><td>Retries, workers</td><td>1 retry, 1 worker</td></tr>
+<tr><td>Results</td><td><code>e2e/results/report.json</code> and <code>e2e/results/artifacts/</code>, ignored by git</td></tr>
+<tr><td>Test name</td><td>File <code>e2e/tests/cdb-&lt;n&gt;-&lt;short-name&gt;.spec.ts</code>; test title starts with <code>AC-&lt;n&gt;</code> or <code>P-&lt;n&gt;</code> and a space</td></tr>
+<tr><td>Animated clip</td><td>GIF, 8 frames a second, 480 px wide, at most 12 seconds, made with ffmpeg: <code>-vf "fps=8,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse" -t 12</code></td></tr>
+</tbody></table>
+<h2>3. Change list by file</h2>
+<h3>Backend repository (<code>cartedebucate</code>)</h3>
+<ul>
+<li><code>scripts/dev-run.sh</code>: the environment is <code>${ASPNETCORE_ENVIRONMENT:-Development}</code>. The ports come from <code>CDB_HTTP_PORT</code> and <code>CDB_HTTPS_PORT</code> when both are set, else from <code>.dev-ports</code>, else 5080 and 7080. Whenever the ports are not the defaults, it exports <code>Application__PublicBaseUrl</code> and the development import origins as today. Its header comment says so.</li>
+<li><code>CarteDeBucate.Core/Services/TestData/ITestDataLoader.cs</code> and <code>TestDataLoader.cs</code>: <code>TestDataLoadResult Load(string json)</code>. The file models <code>TestDataDocument</code> and <code>TestDataUser</code> live in the same folder.</li>
+<li><code>CarteDeBucate.Core/Configuration/AppServiceFactory.cs</code>: <code>CreateTestDataLoader(string databasePath)</code>, built from the existing user and recipe repositories, <code>PasswordHasher</code> and <code>RecipeBackupService</code>.</li>
+<li><code>CarteDeBucate.Web/Configuration/AuthenticationRateLimitPolicies.cs</code>: <code>AddAuthenticationEndpointRateLimiting(bool isEndToEndTest)</code>; when true, every policy allows 1,000 tries in its window. Only <code>Program.cs</code> passes true, in <code>E2E</code>.</li>
+<li><code>CarteDeBucate.Web/Program.cs</code>: in <code>E2E</code>, as in Development, the development recipe import origins are read, so a test can import a page from the local fixture server, and the in-memory email sender gets its logger, so an email can be proved by hand from the backend's output. Program also reads <code>TestData:Path</code> before building. When it is set and the environment is not <code>E2E</code>, it throws <code>InvalidOperationException("TestData:Path is set, but test data loads only in the E2E environment.")</code>. After <code>EnsureDatabaseIsUpToDate</code>, in <code>E2E</code> with a path, it calls the loader and logs <code>{UserCount}</code> and <code>{RecipeCount}</code>; a failure is logged once as critical and rethrown, like the migration block.</li>
+<li><code>CarteDeBucate.Tests/Services/TestDataLoaderTests.cs</code> (real temporary SQLite file) and <code>CarteDeBucate.Tests/Configuration/TestDataStartupTests.cs</code> (<code>WebApplicationFactory</code>).</li>
+<li><code>AGENTS.md</code>: one line under Run locally: the end-to-end tests start this backend from the web repository with <code>npm run e2e</code>.</li>
+</ul>
+<h3>Web repository (<code>cartedebucate-web</code>)</h3>
+<ul>
+<li><code>package.json</code>: devDependency <code>"@playwright/test": "1.65.2"</code>; script <code>"e2e": "playwright test -c e2e/playwright.config.ts"</code>. Not added to <code>check</code>.</li>
+<li><code>e2e/playwright.config.ts</code>: the configuration in section 5.</li>
+<li><code>e2e/support/free-port.ts</code>: <code>freePort(): Promise&lt;number&gt;</code> with <code>node:net</code>.</li>
+<li><code>e2e/support/fixture-server.ts</code>: a small <code>node:http</code> server, started as the third <code>webServer</code>, that serves the files in <code>e2e/fixtures/</code> (recipe pages and photos for import tests).</li>
+<li><code>e2e/test-data.json</code>: section 6.</li>
+<li><code>e2e/tests/cdb-104-harness.spec.ts</code>: the test <code>P-1 the app opens and reaches the backend</code>. It opens <code>/</code>, waits for the document to load, then fetches <code>/api/translations/&lt;en or ro&gt;</code> from the page, as the app will, and expects status 200 and a JSON object with the key <code>common.save</code>.</li>
+<li><code>tsconfig.json</code>: <code>e2e/**/*.ts</code> added to <code>include</code>, so the type check and the lint cover it.</li>
+<li><code>.gitignore</code>: <code>e2e/results/</code>. <code>.prettierignore</code>: <code>e2e/results/</code>.</li>
+<li><code>README.md</code>: a short section, End-to-end tests: what a machine needs (section 8), the command, where the results land.</li>
+<li><code>AGENTS.md</code> Frontend rules: after the sentence on new kinds of checks, "The end-to-end tests are the one exception: they need the backend, so they stay out of <code>npm run check</code> and CI, and run with <code>npm run e2e</code> where <code>cdb-autopilot</code> says (decided 2026-12-18)." <code>cdb-run-checks</code> says the same in one line.</li>
+</ul>
+<h3>Both repositories, rules and skills (kept the same in both)</h3>
+<ul>
+<li><code>AGENTS.md</code>, How a change is made: the PRD template's Acceptance criteria are numbered AC-1, AC-2, ...; each becomes one end-to-end test, or ends with "(proved by hand)" when no browser test can reach it, such as an email being sent. An HLD of technical work numbers what it promises P-1, P-2, ... under its Overview.</li>
+<li><code>.agents/skills/cdb-plan/SKILL.md</code>: when writing a PRD, number the criteria and mark the ones proved by hand; when writing an HLD of technical work, number its promises.</li>
+<li><code>.agents/skills/cdb-autopilot/SKILL.md</code>: section 7.</li>
+<li><code>.agents/skills/cdb-autopilot/proof-table.mjs</code>: section 7. Node built-ins only, like <code>plane-page-edit.mjs</code>.</li>
+</ul>
+<h3>Plane pages</h3>
+<ul>
+<li><code>Architecture: Frontend</code>, Tests and tooling: replace "Playwright for end-to-end tests ... is still postponed to CDB-104" with how the end-to-end tests run now, and add a Key decisions row: local only, outside <code>npm run check</code>.</li>
+<li><code>How to: test and deploy</code>: a section End-to-end tests, with section 8.</li>
+<li><code>Roadmap: Web UI</code> and <code>Roadmap: Software factory</code>: the item's state.</li>
+</ul>
+<h2>4. Contracts and signatures</h2>
+<p>No HTTP contract is added or changed; <code>Contracts</code> stays as it is. Signatures:</p>
+<pre><code>public interface ITestDataLoader
+{
+    TestDataLoadResult Load(string json);
+}
+
+public sealed record TestDataLoadResult(int UserCount, int RecipeCount);
+
+public sealed class TestDataDocument
+{
+    public List&lt;TestDataUser&gt; Users { get; set; } = [];
+}
+
+public sealed class TestDataUser
+{
+    public string Email { get; set; } = string.Empty;
+    public string Password { get; set; } = string.Empty;
+    public string PreferredCulture { get; set; } = string.Empty;
+    public JsonElement? Recipes { get; set; }
+}</code></pre>
+<p><code>Recipes</code> is a recipe backup document, version 2, exactly as the app exports it, so the recipe format is defined once, by <code>RecipeBackupService</code>.</p>
+<h2>5. Behaviour of each part</h2>
+<h3>Test data loader</h3>
+<ol>
+<li>Parse the JSON with camel case names; unknown properties, such as the <code>warning</code> line, are ignored. Invalid JSON or no users throws <code>InvalidOperationException</code> with the reason.</li>
+<li>For each user: the email is normalised with <code>EmailNormalizer</code>; an empty email or password, or a culture other than <code>en-US</code> or <code>ro-RO</code>, throws naming the user's position. When <code>GetByEmail</code> already finds the user, it throws "The database is not empty: test data loads only into a new database."</li>
+<li>Hash the password with <code>PasswordHasher</code>, add the user with <code>CreatedAt</code> and <code>EmailVerifiedAtUtc</code> set to now and <code>PreferredCulture</code>, then read the user back by email for the id.</li>
+<li>When the user has recipes, set a new <code>CurrentUserContext</code> to that user and call <code>RecipeBackupService.ImportFromJsonContent</code> with the recipes as text. A result that is not a success throws with its message and the user's position.</li>
+<li>Return the counts.</li>
+</ol>
+<h3>Playwright configuration</h3>
+<ol>
+<li>When <code>CDB_E2E_WEB_PORT</code> is not set, the main process picks the four ports, deletes and makes <code>e2e/results/run/</code>, makes a random Jwt key (48 random bytes, base64), and puts all of them in <code>process.env</code> (<code>CDB_E2E_WEB_PORT</code>, <code>CDB_E2E_HTTP_PORT</code>, <code>CDB_E2E_HTTPS_PORT</code>, <code>CDB_E2E_FIXTURE_PORT</code>, <code>CDB_E2E_JWT_KEY</code>). Playwright loads the configuration again in its worker processes, which inherit those variables, so every process sees the same values.</li>
+<li>It resolves the backend folder and stops with a message naming <code>CDB_BACKEND_DIR</code> when <code>scripts/dev-run.sh</code> is not there.</li>
+<li><code>webServer</code> entry one runs <code>&lt;backend&gt;/scripts/dev-run.sh</code> with <code>ASPNETCORE_ENVIRONMENT=E2E</code>, the two backend ports, <code>DatabasePath=&lt;absolute e2e/results/run&gt;/recipes.db</code>, <code>Jwt__Key</code>, <code>TestData__Path</code> set to the absolute path of <code>e2e/test-data.json</code>, and <code>RecipeImport__AllowedDevelopmentOrigins__0=http://localhost:&lt;fixture port&gt;</code>. It waits for <code>https://localhost:&lt;https&gt;/api/translations/en</code> with <code>ignoreHTTPSErrors</code>.</li>
+<li>Entry two runs <code>npm run dev -w @cdb/web -- --port &lt;web&gt; --strictPort</code> with <code>CDB_API_TARGET=https://localhost:&lt;https&gt;</code>. It does not use <code>scripts/dev-run.sh</code>, which needs nvm. The base address is https when both <code>.certs/localhost.pem</code> and <code>.certs/localhost.key</code> exist, as <code>readCertificate</code> in the Vite plugin decides, else http.</li>
+<li>Both entries have <code>reuseExistingServer: false</code>, so a run never talks to someone's dev server. There is no global teardown.</li>
+<li><code>use</code>: <code>baseURL</code>, <code>video: 'on'</code>, <code>screenshot: 'on'</code>, <code>trace: 'off'</code>, <code>ignoreHTTPSErrors: true</code>, <code>reducedMotion: 'reduce'</code>, <code>timezoneId: 'Europe/Bucharest'</code>.</li>
+<li>Reporters: <code>list</code> and <code>json</code> to <code>e2e/results/report.json</code>.</li>
+</ol>
+<h3>Rules for tests</h3>
+<ul>
+<li>A test waits for what the user sees (<code>expect(...).toBeVisible()</code> and the like), never a fixed time.</li>
+<li>A test that shows a date or time fixes the clock with <code>page.clock.setFixedTime</code>.</li>
+<li>A test that changes data signs in as a user of its own in the test data, named after its file. A test whose subject is not signing in starts signed in, from a session saved once per user by a Playwright setup project (<code>storageState</code>), when the first screen needs it.</li>
+<li>No test reaches a host other than localhost. The browser's own requests to another host are served with <code>page.route</code>. Requests the backend makes itself, such as importing a recipe from a website, go to the fixture server, whose address is the one development import origin allowed in <code>E2E</code>.</li>
+</ul>
+<h2>6. Data and migration</h2>
+<p>No migration. <code>e2e/test-data.json</code> starts with:</p>
+<pre><code>{
+  "warning": "Test data for local end-to-end runs only. These passwords open throwaway databases and must never be used for a real account.",
+  "users": [
+    { "email": "e2e-en@example.test", "password": "e2e-password-1", "preferredCulture": "en-US",
+      "recipes": { "version": 2, "exportedAtUtc": "2026-12-18T00:00:00Z", "recipes": [ three recipes ] } },
+    { "email": "e2e-ro@example.test", "password": "e2e-password-2", "preferredCulture": "ro-RO",
+      "recipes": { "version": 2, "exportedAtUtc": "2026-12-18T00:00:00Z", "recipes": [ three recipes with Romanian names ] } }
+  ]
+}</code></pre>
+<p><strong>Differs from the HLD:</strong> the HLD says the full recording is attached for download. It is not: a Plane file link expires after an hour, so the proof shows the picture and the animated clip, and the full recording stays in <code>e2e/results/</code> on the machine that ran it.</p>
+<p>Each recipe has name, sourceUrl, savedAt, ingredients, steps, notes and status, as in a backup. <code>example.test</code> is a reserved name that can never reach a real mailbox.</p>
+<h2>7. The proof and <code>cdb-autopilot</code></h2>
+<h3><code>proof-table.mjs</code></h3>
+<p><code>node .agents/skills/cdb-autopilot/proof-table.mjs --epic CDB-60 --criteria AC-1,AC-2,AC-3 [--by-hand AC-3] [--width desktop|phone|both] [--report e2e/results/report.json] [--dry-run]</code></p>
+<ol>
+<li>Read the JSON report. A missing or unreadable report stops the script.</li>
+<li>Take the tests from files named <code>cdb-&lt;n&gt;-*.spec.ts</code> of this epic. A test belongs to a criterion when the first word of its title equals the criterion exactly (<code>/^(AC|P)-\d+(?=\s)/</code>), so <code>AC-1</code> never matches <code>AC-10</code>. Per criterion: <strong>works</strong> when every project passed at the first try; <strong>flaky</strong> when one passed only on retry; <strong>does not work</strong> when one failed, or when there is no test; <strong>proved by hand</strong> when listed in <code>--by-hand</code>, and then the agent writes the evidence into that row itself.</li>
+<li>For each matched criterion and each language, take the picture and video of the chosen width (default desktop). Turn the video into an animated GIF with ffmpeg (section 2). Without ffmpeg, it skips the clip and the cell says "clip missing: ffmpeg not installed".</li>
+<li>Upload each picture and GIF to Plane: POST <code>assets/</code> with name, type, size and the project id, POST the file to the returned upload address, PATCH <code>assets/&lt;id&gt;/</code> with <code>is_uploaded: true</code> (tried on 2026-12-18). Authentication as in <code>plane-page-edit.mjs</code>: <code>PLANE_API_KEY</code>, with the cloud proxy settings when it is a dummy.</li>
+<li>Print an HTML table: Criterion, Result, English, Romanian; each language cell holds the picture and the GIF as <code>&lt;image-component src="&lt;asset id&gt;" status="uploaded"&gt;</code>. Then the line "Older end-to-end tests: N of M pass", counting every test outside this epic's files, and the names of any that failed. <code>--dry-run</code> prints the table with file names instead of uploading.</li>
+<li>Exit 1 when a criterion does not work, so a caller cannot miss it.</li>
+</ol>
+<h3>Changes to <code>cdb-autopilot</code></h3>
+<ul>
+<li>A backend for the run: the conductor and every worker that runs the tests make their own detached backend worktree, <code>git -C &lt;backend&gt; worktree add --detach &lt;temp&gt; origin/&lt;epic branch, or main for a web-only epic&gt;</code>, and export <code>CDB_BACKEND_DIR</code> to it. Detached, because the branch may be checked out elsewhere. Before every run: <code>git -C &lt;worktree&gt; fetch origin &lt;branch&gt;</code> and <code>checkout --detach FETCH_HEAD</code>, so a backend task merged since is in. Never switch a person's checkout. Remove the worktree at the end.</li>
+<li>A worker whose task adds a screen behaviour writes the tests for the criteria the task covers, in the epic's spec file, and runs <code>npm run e2e</code> before it ships the task.</li>
+<li>After each task merges into the epic's branch, the conductor runs <code>npm run e2e</code> on the epic's branch. A red run is handled like a red check (When something fails).</li>
+<li>The final pull request, step 2: run <code>npm run e2e</code>, then the proof script with the PRD's criteria (or the HLD's promises), and paste its table into the proof page. A criterion that does not work goes under "Needs your eye". The proof page keeps the line on older tests.</li>
+</ul>
+<h2>8. What a machine needs</h2>
+<ul>
+<li>Both repositories checked out side by side, or <code>CDB_BACKEND_DIR</code> set.</li>
+<li>.NET 10 SDK and a development certificate (<code>./scripts/dev-setup.sh</code> in the backend makes one).</li>
+<li>Node 26 and <code>npm ci</code> in the web repository; Chromium for Playwright 1.65.2: <code>npx playwright install chromium</code>.</li>
+<li>For proof only: ffmpeg (<code>brew install ffmpeg</code> on a Mac) and a Plane key.</li>
+<li>Cloud: the Default environment's setup script installs .NET 10 with <code>dotnet-install.sh</code> into <code>/usr/share/dotnet</code> and links <code>/usr/local/bin/dotnet</code>, Node 26 from the nodejs.org tarball into <code>/opt/node26</code> (not on the PATH, so other projects keep Node 22), makes the development certificate, and installs Chromium for the web repository's Playwright. ffmpeg is already in the image. Each line is tried in a session before it is proposed, and Attila approves the change in the prompt. .NET 10 and Node 26 were installed this way in a session on 2026-12-18.</li>
+</ul>
+<h2>9. Edge cases</h2>
+<ul>
+<li>A port picked as free is taken before the server starts: the start fails with "address in use"; run again. Rare, and not worth a retry loop.</li>
+<li>The backend fails to start (build error, bad test data): Playwright prints the backend's output and stops; no test runs. The loader's message names the user and the reason.</li>
+<li>Two runs at once in two worktrees: separate ports and temporary folders, so they do not meet.</li>
+<li>A run interrupted with Ctrl+C: Playwright stops the servers; the run folder stays until the next run replaces it.</li>
+<li>More than 1,000 sign-ins in ten minutes: the suite would hit the raised limit. Far beyond any planned suite; revisit if it happens.</li>
+<li>The epic has no tests yet (a task early in the epic): <code>npm run e2e</code> still runs the older tests, which is the point of the run after each merge.</li>
+<li>The Plane upload fails: the script stops with Plane's answer and uploads nothing more; run it again.</li>
+<li>An animated GIF in a Plane page was not yet seen by a person. The first proof page names this under "Needs your eye", with the link to the clip.</li>
+</ul>
+<h2>10. Test plan</h2>
+<table><tbody>
+<tr><th>Promise</th><th>Proved by</th></tr>
+<tr><td>P-1</td><td>The test <code>P-1 the app opens and reaches the backend</code> passes in all four projects. After the run, no process listens on the four ports (checked by hand once, written in the task's pull request).</td></tr>
+<tr><td>P-2</td><td><code>TestDataLoaderTests</code>: a user from the file signs in through <code>AuthenticationService</code>; their recipes belong to them and not to the other user; their email is confirmed; a second load into the same database fails; an invalid recipe fails naming the user; an unknown culture fails. <code>TestDataStartupTests</code>: in E2E, eleven sign-in attempts in a row are not refused, while Development still refuses the eleventh; Development with <code>TestData:Path</code> set fails to start with the message above; E2E without a path starts with an empty database.</td></tr>
+<tr><td>P-3</td><td>The proof script run with <code>--dry-run</code> on this epic's report gives the expected table, and once for real with <code>--epic CDB-104 --criteria P-1,P-2 --by-hand P-2</code>, with its output on the proof page. A report with a failed test makes it exit 1.</td></tr>
+<tr><td>P-4, P-5</td><td>Proved by hand: the rule and skill text in the pull requests, checked by <code>npm run rules:check</code> and the review.</td></tr>
+</tbody></table>
+<h2>11. Task breakdown</h2>
+<ol>
+<li><strong>Backend: test data loader and the E2E environment</strong> (backend). <code>dev-run.sh</code>, the loader, the factory, <code>Program.cs</code> (guard, loader, import origins, email logger), the raised sign-in limits, the tests, the AGENTS.md line. Blocks 2.</li>
+<li><strong>Web: Playwright harness and <code>npm run e2e</code></strong> (web). Package, configuration, free ports, run folder, fixture server, test data file, the P-1 test, tsconfig, ignores, README, the AGENTS.md exception and <code>cdb-run-checks</code> line. Needs 1 on the epic's backend branch.</li>
+<li><strong>Rules: numbered criteria and proved by hand</strong> (both repositories). AGENTS.md templates and <code>cdb-plan</code>. Independent; can run beside 1.</li>
+<li><strong>Proof script and <code>cdb-autopilot</code> steps</strong> (both repositories). <code>proof-table.mjs</code> and the skill changes of section 7. Needs 2.</li>
+<li><strong>Cloud setup and Plane pages</strong>. Try the setup lines, propose the setup script for Attila's approval, update <code>Architecture: Frontend</code>, <code>How to: test and deploy</code> and the roadmaps. Needs 2.</li>
+</ol>
